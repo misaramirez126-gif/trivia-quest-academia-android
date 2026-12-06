@@ -27,24 +27,32 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Decode Signing Keystore
+        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > app/release.jks
+
+      - name: Build Signed Release APK
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/app/release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle assembleRelease --no-daemon
 
       - name: Rename APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/trivia-quest-academia-v2.3.2.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.3.3.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: trivia-quest-academia-apk
-          path: dist/trivia-quest-academia-v2.3.2.apk
+          path: dist/trivia-quest-academia-v2.3.3.apk
 
       - name: Publish APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.3.2
-          name: "v2.3.2 · Android APK (Figuras completas + Header blur)"
-          body: "APK v2.3.2 con figuras RM recortadas completas sin texto superpuesto y barra superior nítida."
-          files: dist/trivia-quest-academia-v2.3.2.apk
+          tag_name: v2.3.3
+          name: "v2.3.3 · Android APK (Firma Persistente OTA)"
+          body: "APK v2.3.3 firmado con keystore persistente para permitir actualizaciones OTA directas sin desinstalar."
+          files: dist/trivia-quest-academia-v2.3.3.apk
