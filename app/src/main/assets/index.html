@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRIVIA QUEST · Academia Arcade v2.1.0</title>
+  <title>TRIVIA QUEST · Academia Arcade v2.2.0</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -333,7 +333,7 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-cyan-300 transition">TRIVIA QUEST</span>
               <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300">Academia Arcade</span>
-              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.1.0</span>
+              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.2.0</span>
             </div>
             <p class="text-[11px] text-slate-400 hidden sm:block">4 Áreas Académicas · Banco Preuniversitario</p>
           </div>
@@ -719,7 +719,7 @@
 
   <script>
 
-    const APP_VERSION = "2.1.0";
+    const APP_VERSION = "2.2.0";
 
     const VECTOR_ICONS = {
       book: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
@@ -2030,6 +2030,31 @@
               { id: "tecno_1", title: "Conceptualización de Tecnolectos · Parte 1", subtitle: "Banco Tecnolectos I (1–60)", badge: "TECNOLECTOS", badgeColor: "fuchsia", icon: "🧬", instruction: "Relaciona los términos resaltados con sus definiciones numeradas:", questions: TECNOLECTOS_I },
               { id: "tecno_2", title: "Conceptualización de Tecnolectos · Parte 2", subtitle: "Banco Tecnolectos II (61–99)", badge: "TECNOLECTOS", badgeColor: "fuchsia", icon: "🔭", instruction: "Relaciona los términos resaltados con sus definiciones numeradas:", questions: TECNOLECTOS_II }
             ]
+          },
+          {
+            title: "ENUNCIADO INCLUIDO",
+            subtitle: "Coherencia textual y selección de enunciados pertinentes (I–IV)",
+            worlds: [
+              { id: "rv_ei_1", title: "Enunciado Incluido · I", subtitle: "27 ejercicios", badge: "ENUNCIADO I", badgeColor: "sky", icon: "🧩", chunk: "rv_enunciado", questionCount: 27, questions: [] },
+              { id: "rv_ei_2", title: "Enunciado Incluido · II", subtitle: "27 ejercicios", badge: "ENUNCIADO II", badgeColor: "sky", icon: "🧩", chunk: "rv_enunciado", questionCount: 27, questions: [] },
+              { id: "rv_ei_3", title: "Enunciado Incluido · III", subtitle: "29 ejercicios", badge: "ENUNCIADO III", badgeColor: "cyan", icon: "🧩", chunk: "rv_enunciado", questionCount: 29, questions: [] },
+              { id: "rv_ei_4", title: "Enunciado Incluido · IV", subtitle: "28 ejercicios", badge: "ENUNCIADO IV", badgeColor: "cyan", icon: "🧩", chunk: "rv_enunciado", questionCount: 28, questions: [] }
+            ]
+          },
+          {
+            title: "LENGUA Y LITERATURA",
+            subtitle: "Gramática, ortografía, normativa y literatura universal/peruana (Partes 1–9)",
+            worlds: [
+              { id: "rv_ll_1", title: "Lengua y Literatura · Parte 1", subtitle: "40 preguntas", badge: "LENGUA 1", badgeColor: "teal", icon: "📚", chunk: "rv_lengua", questionCount: 40, questions: [] },
+              { id: "rv_ll_2", title: "Lengua y Literatura · Parte 2", subtitle: "40 preguntas", badge: "LENGUA 2", badgeColor: "teal", icon: "📚", chunk: "rv_lengua", questionCount: 40, questions: [] },
+              { id: "rv_ll_3", title: "Lengua y Literatura · Parte 3", subtitle: "40 preguntas", badge: "LENGUA 3", badgeColor: "teal", icon: "📚", chunk: "rv_lengua", questionCount: 40, questions: [] },
+              { id: "rv_ll_4", title: "Lengua y Literatura · Parte 4", subtitle: "40 preguntas", badge: "LENGUA 4", badgeColor: "teal", icon: "📚", chunk: "rv_lengua", questionCount: 40, questions: [] },
+              { id: "rv_ll_5", title: "Lengua y Literatura · Parte 5", subtitle: "40 preguntas", badge: "LENGUA 5", badgeColor: "teal", icon: "📚", chunk: "rv_lengua", questionCount: 40, questions: [] },
+              { id: "rv_ll_6", title: "Lengua y Literatura · Parte 6", subtitle: "40 preguntas", badge: "LENGUA 6", badgeColor: "teal", icon: "📚", chunk: "rv_lengua", questionCount: 40, questions: [] },
+              { id: "rv_ll_7", title: "Lengua y Literatura · Parte 7", subtitle: "40 preguntas", badge: "LENGUA 7", badgeColor: "teal", icon: "📚", chunk: "rv_lengua", questionCount: 40, questions: [] },
+              { id: "rv_ll_8", title: "Lengua y Literatura · Parte 8", subtitle: "40 preguntas", badge: "LENGUA 8", badgeColor: "teal", icon: "📚", chunk: "rv_lengua", questionCount: 40, questions: [] },
+              { id: "rv_ll_9", title: "Lengua y Literatura · Parte 9", subtitle: "40 preguntas", badge: "LENGUA 9", badgeColor: "teal", icon: "📚", chunk: "rv_lengua", questionCount: 40, questions: [] }
+            ]
           }
         ]
       },
@@ -2083,6 +2108,37 @@
                 questions: RM_BANCO_4
               }
             ]
+          },
+          {
+            title: "RAZONAMIENTO MATEMÁTICO · EXÁMENES II, III Y IV",
+            subtitle: "Banco ampliado con enunciados en texto, figuras recortadas y procedimientos",
+            worlds: [
+              { id: "rm_2_1", title: "Examen RM II-I", subtitle: "24 preguntas con procedimiento", badge: "RM II-I", badgeColor: "cyan", icon: "🧮", chunk: "rm_2", questionCount: 24, questions: [] },
+              { id: "rm_2_2", title: "Examen RM II-II", subtitle: "23 preguntas con procedimiento", badge: "RM II-II", badgeColor: "cyan", icon: "🧮", chunk: "rm_2", questionCount: 23, questions: [] },
+              { id: "rm_2_3", title: "Examen RM II-III", subtitle: "23 preguntas con procedimiento", badge: "RM II-III", badgeColor: "sky", icon: "📐", chunk: "rm_2", questionCount: 23, questions: [] },
+              { id: "rm_2_4", title: "Examen RM II-IV", subtitle: "24 preguntas con procedimiento", badge: "RM II-IV", badgeColor: "sky", icon: "📐", chunk: "rm_2", questionCount: 24, questions: [] },
+              { id: "rm_3_1", title: "Examen RM III-I", subtitle: "50 preguntas", badge: "RM III-I", badgeColor: "teal", icon: "⚡", chunk: "rm_3", questionCount: 50, questions: [] },
+              { id: "rm_3_2", title: "Examen RM III-II", subtitle: "46 preguntas", badge: "RM III-II", badgeColor: "teal", icon: "⚡", chunk: "rm_3", questionCount: 46, questions: [] },
+              { id: "rm_3_3", title: "Examen RM III-III", subtitle: "74 preguntas", badge: "RM III-III", badgeColor: "teal", icon: "🎯", chunk: "rm_3", questionCount: 74, questions: [] },
+              { id: "rm_4_1", title: "Examen RM IV-I", subtitle: "50 preguntas con procedimiento", badge: "RM IV-I", badgeColor: "sky", icon: "🧮", chunk: "rm_4", questionCount: 50, questions: [] },
+              { id: "rm_4_2", title: "Examen RM IV-II", subtitle: "41 preguntas con procedimiento", badge: "RM IV-II", badgeColor: "sky", icon: "📐", chunk: "rm_4", questionCount: 41, questions: [] },
+              { id: "rm_4_3", title: "Examen RM IV-III", subtitle: "14 preguntas con procedimiento", badge: "RM IV-III", badgeColor: "cyan", icon: "🎯", chunk: "rm_4", questionCount: 14, questions: [] }
+            ]
+          },
+          {
+            title: "MATEMÁTICA PREUNIVERSITARIA (CAEPU)",
+            subtitle: "Aritmética, álgebra, geometría y trigonometría (Partes 1–9)",
+            worlds: [
+              { id: "mate_1", title: "Matemática CAEPU · Parte 1", subtitle: "20 preguntas", badge: "MATE 1", badgeColor: "cyan", icon: "📐", chunk: "mate_caepu", questionCount: 20, questions: [] },
+              { id: "mate_2", title: "Matemática CAEPU · Parte 2", subtitle: "20 preguntas", badge: "MATE 2", badgeColor: "cyan", icon: "📐", chunk: "mate_caepu", questionCount: 20, questions: [] },
+              { id: "mate_3", title: "Matemática CAEPU · Parte 3", subtitle: "20 preguntas", badge: "MATE 3", badgeColor: "cyan", icon: "📐", chunk: "mate_caepu", questionCount: 20, questions: [] },
+              { id: "mate_4", title: "Matemática CAEPU · Parte 4", subtitle: "20 preguntas", badge: "MATE 4", badgeColor: "cyan", icon: "📐", chunk: "mate_caepu", questionCount: 20, questions: [] },
+              { id: "mate_5", title: "Matemática CAEPU · Parte 5", subtitle: "20 preguntas", badge: "MATE 5", badgeColor: "cyan", icon: "📐", chunk: "mate_caepu", questionCount: 20, questions: [] },
+              { id: "mate_6", title: "Matemática CAEPU · Parte 6", subtitle: "20 preguntas", badge: "MATE 6", badgeColor: "cyan", icon: "📐", chunk: "mate_caepu", questionCount: 20, questions: [] },
+              { id: "mate_7", title: "Matemática CAEPU · Parte 7", subtitle: "19 preguntas", badge: "MATE 7", badgeColor: "cyan", icon: "📐", chunk: "mate_caepu", questionCount: 19, questions: [] },
+              { id: "mate_8", title: "Matemática CAEPU · Parte 8", subtitle: "20 preguntas", badge: "MATE 8", badgeColor: "cyan", icon: "📐", chunk: "mate_caepu", questionCount: 20, questions: [] },
+              { id: "mate_9", title: "Matemática CAEPU · Parte 9", subtitle: "12 preguntas", badge: "MATE 9", badgeColor: "cyan", icon: "📐", chunk: "mate_caepu", questionCount: 12, questions: [] }
+            ]
           }
         ]
       },
@@ -2100,7 +2156,38 @@
             subtitle: "100 preguntas de admisión divididas en dos bloques progresivos",
             worlds: [
               { id: "psico_1", title: "Psicología · Parte 1", subtitle: "Escuelas, Neurobiología, Sensación, Percepción y Memoria (1–50)", badge: "PSICOLOGÍA", badgeColor: "emerald", icon: "🧠", instruction: "Selecciona la alternativa correcta de Psicología:", questions: PSICOLOGIA_PREGUNTAS.slice(0, 50) },
-              { id: "psico_2", title: "Psicología · Parte 2", subtitle: "Inteligencia, Aprendizaje, Motivación, Afectividad y Personalidad (51–100)", badge: "PSICOLOGÍA", badgeColor: "emerald", icon: "🔬", instruction: "Selecciona la alternativa correcta de Psicología:", questions: PSICOLOGIA_PREGUNTAS.slice(50, 100) }
+              { id: "psico_2", title: "Psicología · Parte 2", subtitle: "Inteligencia, Aprendizaje, Motivación, Afectividad y Personalidad (51–100)", badge: "PSICOLOGÍA", badgeColor: "emerald", icon: "🔬", instruction: "Selecciona la alternativa correcta de Psicología:", questions: PSICOLOGIA_PREGUNTAS.slice(50, 100) },
+              { id: "psico_i", title: "Psicología · Banco I", subtitle: "47 preguntas adicionales", badge: "PSICO I", badgeColor: "emerald", icon: "🧠", chunk: "ciencias_psico", questionCount: 47, questions: [] },
+              { id: "psico_unt_1", title: "Psicología UNT · I", subtitle: "80 preguntas con explicación", badge: "PSICO UNT I", badgeColor: "teal", icon: "🧠", chunk: "ciencias_psico", questionCount: 80, questions: [] },
+              { id: "psico_unt_2", title: "Psicología UNT · II", subtitle: "83 preguntas con explicación", badge: "PSICO UNT II", badgeColor: "teal", icon: "🧠", chunk: "ciencias_psico", questionCount: 83, questions: [] },
+              { id: "psico_unt_3", title: "Psicología UNT · III", subtitle: "58 preguntas con explicación", badge: "PSICO UNT III", badgeColor: "teal", icon: "🧠", chunk: "ciencias_psico", questionCount: 58, questions: [] }
+            ]
+          },
+          {
+            title: "BIOLOGÍA PREUNIVERSITARIA",
+            subtitle: "Exámenes de admisión Biología Tumbes I y II",
+            worlds: [
+              { id: "bio_1", title: "Biología Tumbes · I", subtitle: "64 preguntas con explicación", badge: "BIOLOGÍA I", badgeColor: "emerald", icon: "🧬", chunk: "ciencias_bio", questionCount: 64, questions: [] },
+              { id: "bio_2", title: "Biología Tumbes · II", subtitle: "84 preguntas", badge: "BIOLOGÍA II", badgeColor: "emerald", icon: "🔬", chunk: "ciencias_bio", questionCount: 84, questions: [] }
+            ]
+          },
+          {
+            title: "QUÍMICA PREUNIVERSITARIA",
+            subtitle: "Química Tumbes (II–IV) y Banco Teórico (1–2)",
+            worlds: [
+              { id: "quim_t2", title: "Química Tumbes · II", subtitle: "30 preguntas con procedimiento", badge: "QUÍMICA II", badgeColor: "cyan", icon: "🔬", chunk: "ciencias_quimica", questionCount: 30, questions: [] },
+              { id: "quim_t3", title: "Química Tumbes · III", subtitle: "35 preguntas con procedimiento", badge: "QUÍMICA III", badgeColor: "cyan", icon: "🔬", chunk: "ciencias_quimica", questionCount: 35, questions: [] },
+              { id: "quim_t4", title: "Química Tumbes · IV", subtitle: "44 preguntas con procedimiento", badge: "QUÍMICA IV", badgeColor: "cyan", icon: "🔬", chunk: "ciencias_quimica", questionCount: 44, questions: [] },
+              { id: "quim_teo1", title: "Química Teórico · I", subtitle: "44 preguntas con explicación", badge: "TEÓRICO I", badgeColor: "teal", icon: "💎", chunk: "ciencias_quimica", questionCount: 44, questions: [] },
+              { id: "quim_teo2", title: "Química Teórico · II", subtitle: "69 preguntas", badge: "TEÓRICO II", badgeColor: "teal", icon: "💎", chunk: "ciencias_quimica", questionCount: 69, questions: [] }
+            ]
+          },
+          {
+            title: "FÍSICA PREUNIVERSITARIA",
+            subtitle: "Banco de Física I y II (problemas gráficos y teóricos)",
+            worlds: [
+              { id: "fisica_1", title: "Física · Banco I", subtitle: "155 preguntas", badge: "FÍSICA I", badgeColor: "sky", icon: "⚡", chunk: "ciencias_fisica_1", questionCount: 155, questions: [] },
+              { id: "fisica_2", title: "Física · Banco II", subtitle: "90 preguntas", badge: "FÍSICA II", badgeColor: "sky", icon: "🔭", chunk: "ciencias_fisica_2", questionCount: 90, questions: [] }
             ]
           }
         ]
@@ -2108,45 +2195,116 @@
       {
         id: "cg",
         name: "Conocimientos Generales",
-        shortName: "Conoc. Generales",
+        shortName: "Con. Generales",
         icon: "🌍",
         accent: "amber",
         hex: "#f59e0b",
-        description: "Historia del Perú y Universal, Geografía, Economía, Cívica, Literatura y Actualidad.",
-        placeholder: {
-          badge: "PRÓXIMO BANCO CONOC. GENERALES",
-          title: "Área de Conocimientos Generales Lista para Expandir",
-          message: "Aquí integraremos tus bancos de Historia, Geografía, Economía, Literatura y Cultura General en cuanto los adjuntes, manteniendo tu nivel, racha y mazo de errores."
-        },
-        categories: []
+        description: "Historia del Perú y Universal, Geografía, Economía y Cultura General.",
+        categories: [
+          {
+            title: "HISTORIA DEL PERÚ Y UNIVERSAL",
+            subtitle: "Semanas 1 a 6 sin repeticiones",
+            worlds: [
+              { id: "hist_1", title: "Sem 1 · Intro a la Historia", subtitle: "40 preguntas", badge: "HISTORIA S1", badgeColor: "sky", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
+              { id: "hist_2", title: "Sem 2 · Primeros Pobladores", subtitle: "40 preguntas", badge: "HISTORIA S2", badgeColor: "sky", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
+              { id: "hist_3", title: "Sem 3 · Civilizaciones Tempranas", subtitle: "40 preguntas", badge: "HISTORIA S3", badgeColor: "cyan", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
+              { id: "hist_4", title: "Sem 4 · El Intermedio Tardío", subtitle: "40 preguntas", badge: "HISTORIA S4", badgeColor: "cyan", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
+              { id: "hist_5", title: "Sem 5 · Tercer Horizonte Cultural", subtitle: "40 preguntas", badge: "HISTORIA S5", badgeColor: "teal", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
+              { id: "hist_6", title: "Sem 6 · Europeización del Nuevo Mundo", subtitle: "40 preguntas", badge: "HISTORIA S6", badgeColor: "teal", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] }
+            ]
+          },
+          {
+            title: "GEOGRAFÍA Y ASTRONOMÍA",
+            subtitle: "Semanas 1 a 6: Geodesia, Astronomía, Tierra, Hidrografía y Meteorología",
+            worlds: [
+              { id: "geo_1", title: "Sem 1 · Geografía Generalidades", subtitle: "37 preguntas", badge: "GEOGRAFÍA S1", badgeColor: "emerald", icon: "🌍", chunk: "cg_geografia", questionCount: 37, questions: [] },
+              { id: "geo_2", title: "Sem 2 · Geografía Matemática", subtitle: "37 preguntas", badge: "GEOGRAFÍA S2", badgeColor: "emerald", icon: "🧭", chunk: "cg_geografia", questionCount: 37, questions: [] },
+              { id: "geo_3", title: "Sem 3 · Astronomía", subtitle: "42 preguntas", badge: "GEOGRAFÍA S3", badgeColor: "sky", icon: "🔭", chunk: "cg_geografia", questionCount: 42, questions: [] },
+              { id: "geo_4", title: "Sem 4 · Estructura de la Tierra", subtitle: "39 preguntas", badge: "GEOGRAFÍA S4", badgeColor: "sky", icon: "🌍", chunk: "cg_geografia", questionCount: 39, questions: [] },
+              { id: "geo_5", title: "Sem 5 · Hidrografía", subtitle: "39 preguntas", badge: "GEOGRAFÍA S5", badgeColor: "cyan", icon: "🌍", chunk: "cg_geografia", questionCount: 39, questions: [] },
+              { id: "geo_6", title: "Sem 6 · Meteorología", subtitle: "38 preguntas", badge: "GEOGRAFÍA S6", badgeColor: "cyan", icon: "🌍", chunk: "cg_geografia", questionCount: 38, questions: [] }
+            ]
+          },
+          {
+            title: "ECONOMÍA PREUNIVERSITARIA",
+            subtitle: "Exámenes de Economía I y II con explicaciones",
+            worlds: [
+              { id: "econ_1", title: "Economía · Exámenes I", subtitle: "154 preguntas con explicación", badge: "ECONOMÍA I", badgeColor: "teal", icon: "⚖️", chunk: "cg_economia", questionCount: 154, questions: [] },
+              { id: "econ_2", title: "Economía · Exámenes II", subtitle: "52 preguntas", badge: "ECONOMÍA II", badgeColor: "teal", icon: "⚖️", chunk: "cg_economia", questionCount: 52, questions: [] }
+            ]
+          }
+        ]
       }
     ];
 
     // Indexar todas las preguntas y mundos
     const ALL_WORLDS = [];
     const QUESTION_BY_UID = new Map();
+    let TOTAL_BANK_COUNT = 0;
+    window.BANK_CHUNKS = window.BANK_CHUNKS || {};
+    const LOADED_CHUNKS = new Map();
+
+    function hydrateWorldQuestions(w, arr) {
+      if (!Array.isArray(arr) || w.questions.length > 0) return;
+      w.questions = arr;
+      w.questions.forEach((q, idx) => {
+        q.uid = `${w.id}_${idx}`;
+        q.areaId = w.areaId;
+        q.areaName = w.areaName;
+        q.worldId = w.id;
+        q.worldTitle = w.title;
+        q.worldBadge = w.badge;
+        q.instruction = q.instruction || w.instruction;
+        QUESTION_BY_UID.set(q.uid, q);
+      });
+    }
+
+    function loadBankChunk(chunkName) {
+      if (!chunkName) return Promise.resolve();
+      if (LOADED_CHUNKS.has(chunkName)) return LOADED_CHUNKS.get(chunkName);
+      const p = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = `banks/${chunkName}.js`;
+        s.async = true;
+        s.onload = () => {
+          ALL_WORLDS.forEach(w => {
+            if (w.chunk === chunkName && window.BANK_CHUNKS[w.id]) {
+              hydrateWorldQuestions(w, window.BANK_CHUNKS[w.id]);
+            }
+          });
+          resolve();
+        };
+        s.onerror = () => reject(new Error(`No se pudo cargar el banco ${chunkName}`));
+        document.head.appendChild(s);
+      });
+      LOADED_CHUNKS.set(chunkName, p);
+      return p;
+    }
 
     ACADEMIC_AREAS.forEach(area => {
       area.categories.forEach(cat => {
         cat.worlds.forEach(w => {
           w.areaId = area.id;
           w.areaName = area.name;
-          w.questions.forEach((q, idx) => {
-            q.uid = `${w.id}_${idx}`;
-            q.areaId = area.id;
-            q.areaName = area.name;
-            q.worldId = w.id;
-            q.worldTitle = w.title;
-            q.worldBadge = w.badge;
-            q.instruction = w.instruction;
-            QUESTION_BY_UID.set(q.uid, q);
-          });
+          const cnt = w.questions.length > 0 ? w.questions.length : (w.questionCount || 0);
+          w.questionCount = cnt;
+          TOTAL_BANK_COUNT += cnt;
+          if (w.questions.length > 0) {
+            w.questions.forEach((q, idx) => {
+              q.uid = `${w.id}_${idx}`;
+              q.areaId = area.id;
+              q.areaName = area.name;
+              q.worldId = w.id;
+              q.worldTitle = w.title;
+              q.worldBadge = w.badge;
+              q.instruction = q.instruction || w.instruction;
+              QUESTION_BY_UID.set(q.uid, q);
+            });
+          }
           ALL_WORLDS.push(w);
         });
       });
     });
-
-    const TOTAL_BANK_COUNT = QUESTION_BY_UID.size;
 
     /* ============================================================================
        3. ESTADO PERSISTENTE DEL JUGADOR
@@ -2560,7 +2718,7 @@
       ACADEMIC_AREAS.forEach(area => {
         const isSelected = area.id === state.activeAreaId;
         const theme = tabThemes[area.accent] || tabThemes.sky;
-        const areaQuestions = area.categories.reduce((acc, c) => acc + c.worlds.reduce((s, w) => s + w.questions.length, 0), 0);
+        const areaQuestions = area.categories.reduce((acc, c) => acc + c.worlds.reduce((s, w) => s + (w.questions.length || w.questionCount || 0), 0), 0);
 
         const tab = document.createElement("button");
         tab.className = `arcade-btn area-tab card-stagger rounded-2xl p-3.5 sm:p-4 text-left flex flex-col justify-between gap-2 ${isSelected ? theme.active : theme.inactive}`; tab.style.setProperty("--stagger", ACADEMIC_AREAS.indexOf(area));
@@ -2648,8 +2806,9 @@
         const grid = secDiv.querySelector("div.grid");
 
         cat.worlds.forEach(w => {
-          const total = w.questions.length;
-          const done = w.questions.filter(q => state.mastered[q.uid]).length;
+          const total = w.questions.length || w.questionCount || 0;
+          let done = 0;
+          if (w.questions.length > 0) { done = w.questions.filter(q => state.mastered[q.uid]).length; } else { const pref = w.id + "_"; for (const k in state.mastered) { if (state.mastered[k] && k.startsWith(pref)) done++; } }
           const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
           const card = document.createElement("button");
@@ -2730,9 +2889,13 @@
       timerInterval: null
     };
 
-    function startWorld(worldId) {
+    async function startWorld(worldId) {
       const world = ALL_WORLDS.find(w => w.id === worldId);
       if (!world) return;
+      if (world.chunk && world.questions.length === 0) {
+        showToast("Cargando banco...");
+        try { await loadBankChunk(world.chunk); } catch (e) { showToast("Error cargando el banco"); return; }
+      }
 
       if (!state.zenMode && state.hearts <= 0) {
         state.hearts = 5;
@@ -2756,15 +2919,16 @@
 
     function startBossRushForCurrentArea() {
       const area = ACADEMIC_AREAS.find(a => a.id === state.activeAreaId) || ACADEMIC_AREAS[0];
-      const areaPool = Array.from(QUESTION_BY_UID.values()).filter(q => q.areaId === area.id);
-      if (areaPool.length === 0) {
-        showToast(`ℹ️ ${area.name} aún no tiene preguntas cargadas. Lanzando Boss Rush Global.`);
-        return startBossRush(25, null);
-      }
       startBossRush(25, area);
     }
 
-    function startBossRush(limit, areaObj) {
+    async function startBossRush(limit, areaObj) {
+      const targetWorlds = areaObj ? ALL_WORLDS.filter(w => w.areaId === areaObj.id) : ALL_WORLDS;
+      const chunks = [...new Set(targetWorlds.map(w => w.chunk).filter(Boolean))];
+      if (chunks.length > 0) {
+        showToast("Preparando Boss Rush...");
+        await Promise.all(chunks.map(c => loadBankChunk(c).catch(() => {})));
+      }
       let pool = Array.from(QUESTION_BY_UID.values());
       if (areaObj) {
         pool = pool.filter(q => q.areaId === areaObj.id);
@@ -2792,10 +2956,20 @@
       });
     }
 
-    function startErrorReview() {
+    async function startErrorReview() {
       if (state.errors.length === 0) {
         showToast("✨ ¡No tienes errores pendientes! Mazo limpio.");
         return;
+      }
+      const neededChunks = new Set();
+      state.errors.forEach(uid => {
+        if (!QUESTION_BY_UID.has(uid)) {
+          const w = ALL_WORLDS.find(x => uid.startsWith(x.id + "_"));
+          if (w && w.chunk) neededChunks.add(w.chunk);
+        }
+      });
+      if (neededChunks.size > 0) {
+        await Promise.all([...neededChunks].map(c => loadBankChunk(c).catch(() => {})));
       }
       const reviewQuestions = state.errors
         .map(uid => QUESTION_BY_UID.get(uid))
