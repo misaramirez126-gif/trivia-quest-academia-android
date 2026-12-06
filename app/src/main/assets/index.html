@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRIVIA QUEST · Academia Arcade v2.3.3</title>
+  <title>TRIVIA QUEST · Academia Arcade v2.3.4</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -334,7 +334,7 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-cyan-300 transition">TRIVIA QUEST</span>
               <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300">Academia Arcade</span>
-              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.3.3</span>
+              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.3.4</span>
             </div>
             <p class="text-[11px] text-slate-400 hidden sm:block">4 Áreas Académicas · Banco Preuniversitario</p>
           </div>
@@ -758,7 +758,7 @@
 
   <script>
 
-    const APP_VERSION = "2.3.3";
+    const APP_VERSION = "2.3.4";
 
     const VECTOR_ICONS = {
       book: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
@@ -2242,26 +2242,35 @@
         categories: [
           {
             title: "HISTORIA DEL PERÚ Y UNIVERSAL",
-            subtitle: "Semanas 1 a 6 sin repeticiones",
+            subtitle: "Semanas 1 a 11 sin repeticiones",
             worlds: [
               { id: "hist_1", title: "Sem 1 · Intro a la Historia", subtitle: "40 preguntas", badge: "HISTORIA S1", badgeColor: "sky", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
               { id: "hist_2", title: "Sem 2 · Primeros Pobladores", subtitle: "40 preguntas", badge: "HISTORIA S2", badgeColor: "sky", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
               { id: "hist_3", title: "Sem 3 · Civilizaciones Tempranas", subtitle: "40 preguntas", badge: "HISTORIA S3", badgeColor: "cyan", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
               { id: "hist_4", title: "Sem 4 · El Intermedio Tardío", subtitle: "40 preguntas", badge: "HISTORIA S4", badgeColor: "cyan", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
               { id: "hist_5", title: "Sem 5 · Tercer Horizonte Cultural", subtitle: "40 preguntas", badge: "HISTORIA S5", badgeColor: "teal", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
-              { id: "hist_6", title: "Sem 6 · Europeización del Nuevo Mundo", subtitle: "40 preguntas", badge: "HISTORIA S6", badgeColor: "teal", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] }
+              { id: "hist_6", title: "Sem 6 · Europeización del Nuevo Mundo", subtitle: "40 preguntas", badge: "HISTORIA S6", badgeColor: "teal", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
+              { id: "hist_7", title: "Sem 7 · Virreinato y Colonia", subtitle: "40 preguntas", badge: "HISTORIA S7", badgeColor: "sky", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
+              { id: "hist_8", title: "Sem 8 · Proceso de Independencia", subtitle: "40 preguntas", badge: "HISTORIA S8", badgeColor: "sky", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
+              { id: "hist_9", title: "Sem 9 · Fundación de la República", subtitle: "39 preguntas", badge: "HISTORIA S9", badgeColor: "cyan", icon: "🏛️", chunk: "cg_historia", questionCount: 39, questions: [] },
+              { id: "hist_10", title: "Sem 10 · Civilismo y Rep. Aristocrática", subtitle: "40 preguntas", badge: "HISTORIA S10", badgeColor: "cyan", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] },
+              { id: "hist_11", title: "Sem 11 · Del Oncenio a Belaunde", subtitle: "40 preguntas", badge: "HISTORIA S11", badgeColor: "teal", icon: "🏛️", chunk: "cg_historia", questionCount: 40, questions: [] }
             ]
           },
           {
             title: "GEOGRAFÍA Y ASTRONOMÍA",
-            subtitle: "Semanas 1 a 6: Geodesia, Astronomía, Tierra, Hidrografía y Meteorología",
+            subtitle: "Semanas 1 a 11: Geodesia, Climatología, Geopolítica y Economía",
             worlds: [
               { id: "geo_1", title: "Sem 1 · Geografía Generalidades", subtitle: "37 preguntas", badge: "GEOGRAFÍA S1", badgeColor: "emerald", icon: "🌍", chunk: "cg_geografia", questionCount: 37, questions: [] },
               { id: "geo_2", title: "Sem 2 · Geografía Matemática", subtitle: "37 preguntas", badge: "GEOGRAFÍA S2", badgeColor: "emerald", icon: "🧭", chunk: "cg_geografia", questionCount: 37, questions: [] },
               { id: "geo_3", title: "Sem 3 · Astronomía", subtitle: "42 preguntas", badge: "GEOGRAFÍA S3", badgeColor: "sky", icon: "🔭", chunk: "cg_geografia", questionCount: 42, questions: [] },
               { id: "geo_4", title: "Sem 4 · Estructura de la Tierra", subtitle: "39 preguntas", badge: "GEOGRAFÍA S4", badgeColor: "sky", icon: "🌍", chunk: "cg_geografia", questionCount: 39, questions: [] },
               { id: "geo_5", title: "Sem 5 · Hidrografía", subtitle: "39 preguntas", badge: "GEOGRAFÍA S5", badgeColor: "cyan", icon: "🌍", chunk: "cg_geografia", questionCount: 39, questions: [] },
-              { id: "geo_6", title: "Sem 6 · Meteorología", subtitle: "38 preguntas", badge: "GEOGRAFÍA S6", badgeColor: "cyan", icon: "🌍", chunk: "cg_geografia", questionCount: 38, questions: [] }
+              { id: "geo_6", title: "Sem 6 · Meteorología", subtitle: "38 preguntas", badge: "GEOGRAFÍA S6", badgeColor: "cyan", icon: "🌍", chunk: "cg_geografia", questionCount: 38, questions: [] },
+              { id: "geo_7", title: "Sem 7 · Climatología", subtitle: "40 preguntas", badge: "GEOGRAFÍA S7", badgeColor: "emerald", icon: "🌦️", chunk: "cg_geografia", questionCount: 40, questions: [] },
+              { id: "geo_9", title: "Sem 9 · Geografía Política", subtitle: "39 preguntas", badge: "GEOGRAFÍA S9", badgeColor: "sky", icon: "🗺️", chunk: "cg_geografia", questionCount: 39, questions: [] },
+              { id: "geo_10", title: "Sem 10 · Geopolítica", subtitle: "39 preguntas", badge: "GEOGRAFÍA S10", badgeColor: "cyan", icon: "🧭", chunk: "cg_geografia", questionCount: 39, questions: [] },
+              { id: "geo_11", title: "Sem 11 · Geografía Económica", subtitle: "39 preguntas", badge: "GEOGRAFÍA S11", badgeColor: "teal", icon: "📊", chunk: "cg_geografia", questionCount: 39, questions: [] }
             ]
           },
           {
