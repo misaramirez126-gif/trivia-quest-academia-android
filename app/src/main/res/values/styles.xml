@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.TriviaQuest" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">#060913</item>
+        <item name="android:navigationBarColor">#060913</item>
+    </style>
+</resources>
