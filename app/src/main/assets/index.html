@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRIVIA QUEST · Academia Arcade v2.0.0</title>
+  <title>TRIVIA QUEST · Academia Arcade v2.1.0</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,9 +11,13 @@
   <style>
     :root {
       --q-scale: 1;
-      --bg-obsidian: #060913;
-      --surface-card: rgba(13, 19, 36, 0.88);
-      --border-hairline: rgba(148, 163, 184, 0.14);
+      --surface-bg: #0a0b0f;
+      --surface-elevated: #12141b;
+      --surface-subtle: #161922;
+      --surface-shadow: 0 12px 34px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-primary: #06b6d4;
     }
 
     * {
@@ -23,15 +27,44 @@
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-obsidian);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
-        radial-gradient(ellipse 65% 45% at 88% 10%, rgba(6, 182, 212, 0.12), transparent 55%),
-        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px;
-      color: #f1f5f9;
+      color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
+      transition: background 0.38s ease, color 0.28s ease;
+    }
+
+    /* ==================== TEMA 1: OLED NEGRO PURO ==================== */
+    body[data-theme="oled"] {
+      background: #000000;
+      background-image: radial-gradient(ellipse 75% 40% at 50% -10%, rgba(6, 182, 212, 0.08), transparent 65%);
+      --surface-bg: #0a0b0f;
+      --surface-elevated: #11131a;
+      --surface-subtle: #161923;
+      --surface-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    /* ==================== TEMA 2: AEROGLASS OSCURO ==================== */
+    body[data-theme="aero-dark"] {
+      background: radial-gradient(circle at 15% 10%, #0e253d 0%, #07101f 52%, #030712 100%);
+      --surface-bg: rgba(16, 27, 48, 0.56);
+      --surface-elevated: rgba(22, 36, 62, 0.62);
+      --surface-subtle: rgba(15, 23, 42, 0.55);
+      --surface-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    /* ==================== TEMA 3: AEROGLASS CLARO ==================== */
+    body[data-theme="aero-light"] {
+      background: radial-gradient(circle at 12% 8%, #dbeafe 0%, #eff6ff 48%, #e2e8f0 100%);
+      --surface-bg: rgba(255, 255, 255, 0.72);
+      --surface-elevated: rgba(255, 255, 255, 0.85);
+      --surface-subtle: rgba(241, 245, 249, 0.85);
+      --surface-shadow: 0 14px 36px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      --text-main: #0f172a;
+      --text-muted: #475569;
     }
 
     h1, h2, h3, .font-display {
@@ -42,11 +75,100 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    .glass-panel {
-      background: var(--surface-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-hairline);
+    /* Superficies SIN BORDES */
+    .glass-panel,
+    .surface-pill,
+    .world-card,
+    .area-tab,
+    .opt-card {
+      border: none !important;
+      background: var(--surface-bg);
+      box-shadow: var(--surface-shadow);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease, opacity 0.2s ease;
+    }
+
+    body[data-theme="aero-dark"] .glass-panel,
+    body[data-theme="aero-dark"] .surface-pill,
+    body[data-theme="aero-dark"] .world-card,
+    body[data-theme="aero-dark"] .area-tab,
+    body[data-theme="aero-dark"] .opt-card,
+    body[data-theme="aero-dark"] header,
+    body[data-theme="aero-light"] .glass-panel,
+    body[data-theme="aero-light"] .surface-pill,
+    body[data-theme="aero-light"] .world-card,
+    body[data-theme="aero-light"] .area-tab,
+    body[data-theme="aero-light"] .opt-card,
+    body[data-theme="aero-light"] header {
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+    }
+
+    header.app-header {
+      border: none !important;
+      background: var(--surface-bg);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Adaptación de contraste en AeroGlass Claro */
+    body[data-theme="aero-light"] .text-white,
+    body[data-theme="aero-light"] .text-slate-100,
+    body[data-theme="aero-light"] .text-slate-200 {
+      color: #0f172a !important;
+    }
+    body[data-theme="aero-light"] .text-slate-300,
+    body[data-theme="aero-light"] .text-slate-400 {
+      color: #475569 !important;
+    }
+    body[data-theme="aero-light"] .text-sky-300,
+    body[data-theme="aero-light"] .text-cyan-300,
+    body[data-theme="aero-light"] .text-sky-200 {
+      color: #0369a1 !important;
+    }
+    body[data-theme="aero-light"] .text-emerald-300,
+    body[data-theme="aero-light"] .text-emerald-200,
+    body[data-theme="aero-light"] .text-emerald-400 {
+      color: #047857 !important;
+    }
+    body[data-theme="aero-light"] .text-amber-300,
+    body[data-theme="aero-light"] .text-amber-200,
+    body[data-theme="aero-light"] .text-amber-400 {
+      color: #b45309 !important;
+    }
+    body[data-theme="aero-light"] .text-rose-300,
+    body[data-theme="aero-light"] .text-rose-200 {
+      color: #be123c !important;
+    }
+    body[data-theme="aero-light"] .bg-slate-950\/90,
+    body[data-theme="aero-light"] .bg-slate-900\/90,
+    body[data-theme="aero-light"] .bg-slate-900,
+    body[data-theme="aero-light"] .bg-slate-800 {
+      background: var(--surface-elevated) !important;
+    }
+    body[data-theme="aero-light"] #feedback-bar.fb-ok {
+      background: rgba(16, 185, 129, 0.16) !important;
+      color: #064e3b !important;
+    }
+    body[data-theme="aero-light"] #feedback-bar.fb-err {
+      background: rgba(244, 63, 94, 0.14) !important;
+      color: #881337 !important;
+    }
+    body[data-theme="aero-light"] .prompt-text u {
+      background: rgba(14, 165, 233, 0.16);
+      color: #0369a1;
+      border-bottom-color: #0284c7;
+      box-shadow: none;
+    }
+    body[data-theme="aero-light"] .prompt-text b,
+    body[data-theme="aero-light"] .prompt-text strong {
+      background: rgba(245, 158, 11, 0.18);
+      color: #92400e;
+      border-bottom-color: #d97706;
+    }
+    body[data-theme="aero-light"] .blank-slot {
+      background: rgba(226, 232, 240, 0.85);
+      color: #0369a1;
+      border-color: #0284c7;
+      box-shadow: none;
     }
 
     /* Escalado dinámico A- / A+ en la arena */
@@ -59,29 +181,27 @@
       line-height: 1.5;
     }
 
-    /* Subrayados y resaltados exactos para Sinónimos Contextuales */
+    /* Subrayados y resaltados (sin morado, en cian eléctrico) */
     .prompt-text u {
       text-decoration: none;
-      border-bottom: 2.5px solid #a78bfa;
-      background: rgba(139, 92, 246, 0.18);
-      color: #ede9fe;
+      border-bottom: 2.5px solid #38bdf8;
+      background: rgba(14, 165, 233, 0.16);
+      color: #e0f2fe;
       font-weight: 700;
       padding: 1px 6px;
-      border-radius: 5px;
-      box-shadow: 0 0 12px rgba(139, 92, 246, 0.25);
+      border-radius: 6px;
     }
 
     .prompt-text b,
     .prompt-text strong {
       color: #fde68a;
-      background: rgba(251, 191, 36, 0.16);
+      background: rgba(251, 191, 36, 0.15);
       border-bottom: 2px solid #fbbf24;
       padding: 1px 6px;
-      border-radius: 5px;
+      border-radius: 6px;
       font-weight: 800;
     }
 
-    /* Recuadro en blanco estilo examen de admisión para Antónimos Contextuales */
     .blank-slot {
       display: inline-flex;
       align-items: center;
@@ -91,16 +211,15 @@
       margin: 0 5px;
       padding: 0 10px;
       vertical-align: middle;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.85);
       border: 2px dashed #38bdf8;
       border-bottom: 3px solid #fbbf24;
-      border-radius: 6px;
+      border-radius: 8px;
       color: #7dd3fc;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       font-size: 0.88em;
       letter-spacing: 0.08em;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 10px rgba(56, 189, 248, 0.18);
     }
 
     .blank-slot.filled-correct {
@@ -110,15 +229,16 @@
       color: #6ee7b7;
     }
 
-    /* Botones táctiles Arcade */
+    /* ==================== ANIMACIONES DE BOTONES, BANCOS Y RESPUESTAS ==================== */
     .arcade-btn {
-      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease, opacity 0.2s ease;
+      will-change: transform;
     }
     .arcade-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
+      transform: translateY(-3px) scale(1.01);
     }
     .arcade-btn:active:not(:disabled) {
-      transform: translateY(1px) scale(0.99);
+      transform: translateY(1px) scale(0.975);
     }
     .arcade-btn:focus-visible, button:focus-visible, select:focus-visible {
       outline: 2px solid #38bdf8;
@@ -126,57 +246,85 @@
     }
 
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.97) translateY(8px); }
+      0% { opacity: 0; transform: scale(0.96) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     .animate-pop {
-      animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardEnter {
+      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-stagger {
+      opacity: 0;
+      animation: cardEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--stagger, 0) * 45ms);
+    }
+
+    @keyframes bankOpenAnim {
+      0% { opacity: 0; transform: scale(0.95) translateY(16px); filter: blur(4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+    .bank-open {
+      animation: bankOpenAnim 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bankCloseAnim {
+      0% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+      100% { opacity: 0; transform: scale(0.96) translateY(12px); filter: blur(4px); }
+    }
+    .bank-close {
+      animation: bankCloseAnim 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes correctPulse {
+      0% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      45% { transform: scale(1.018); box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+      100% { transform: scale(1); box-shadow: 0 10px 28px rgba(16, 185, 129, 0.22); }
+    }
+    .anim-correct {
+      animation: correctPulse 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes shakeX {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
+      18% { transform: translateX(-8px); }
+      36% { transform: translateX(8px); }
+      54% { transform: translateX(-5px); }
+      72% { transform: translateX(5px); }
+      90% { transform: translateX(-2px); }
     }
     .animate-shake {
-      animation: shakeX 0.36s ease-in-out;
+      animation: shakeX 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .animate-pop, .animate-shake, .arcade-btn {
+      .animate-pop, .animate-shake, .arcade-btn, .card-stagger, .bank-open, .bank-close, .anim-correct {
         animation: none !important;
         transition: none !important;
         transform: none !important;
+        opacity: 1 !important;
       }
     }
 
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #060913;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
   </style>
 </head>
-<body class="antialiased selection:bg-violet-500/30 selection:text-violet-200">
+<body data-theme="oled" class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
   <!-- ==================== BARRA SUPERIOR RPG / ARCADE ==================== -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#060913]/85 border-b border-white/[0.08] shadow-2xl">
+  <header class="app-header sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       <!-- Logo & Volver al Mapa -->
       <div class="flex items-center gap-2.5">
         <button onclick="showWorldMap()" class="arcade-btn flex items-center gap-3 text-left group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 via-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-violet-500/25 border border-white/20">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-sky-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-cyan-500/25">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
@@ -184,26 +332,42 @@
           <div>
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-cyan-300 transition">TRIVIA QUEST</span>
-              <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-violet-500/20 text-violet-300 border border-violet-400/30">Academia Arcade</span>
-              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">v2.0.0</span>
+              <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300">Academia Arcade</span>
+              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.1.0</span>
             </div>
             <p class="text-[11px] text-slate-400 hidden sm:block">4 Áreas Académicas · Banco Preuniversitario</p>
           </div>
         </button>
       </div>
 
-      <!-- Indicadores RPG + Controles A-/A+ y Audio -->
+      <!-- Indicadores RPG + Selector de 3 Temas + Controles -->
       <div class="flex items-center flex-wrap gap-2 sm:gap-2.5">
+        <!-- Selector de 3 Temas: OLED / Aero Oscuro / Aero Claro -->
+        <div class="surface-pill rounded-xl p-1 flex items-center gap-1" role="group" aria-label="Selector de tema">
+          <button id="theme-btn-oled" onclick="setTheme('oled')" class="arcade-btn px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1" title="Tema OLED Negro Puro">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
+            <span class="hidden md:inline">OLED</span>
+          </button>
+          <button id="theme-btn-aero-dark" onclick="setTheme('aero-dark')" class="arcade-btn px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1" title="Tema AeroGlass Oscuro">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            <span class="hidden md:inline">Aero Oscuro</span>
+          </button>
+          <button id="theme-btn-aero-light" onclick="setTheme('aero-light')" class="arcade-btn px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1" title="Tema AeroGlass Claro">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <span class="hidden md:inline">Aero Claro</span>
+          </button>
+        </div>
+
         <!-- Nivel & XP -->
-        <div class="bg-slate-900/90 border border-white/[0.08] rounded-xl px-3 py-1.5 flex items-center gap-2.5">
+        <div class="surface-pill rounded-xl px-3 py-1.5 flex items-center gap-2.5">
           <div>
             <div class="flex items-center gap-1.5 text-xs font-bold">
               <span class="text-amber-400" id="hud-level">Nv. 1</span>
-              <span class="text-slate-600">·</span>
-              <span class="text-slate-300 truncate max-w-[90px] sm:max-w-[125px]" id="hud-rank">Cachimbo Novato</span>
+              <span class="text-slate-500">·</span>
+              <span class="text-slate-300 truncate max-w-[85px] sm:max-w-[120px]" id="hud-rank">Cachimbo Novato</span>
             </div>
-            <div class="w-24 sm:w-28 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
-              <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-violet-400 via-sky-400 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+            <div class="w-20 sm:w-24 h-1.5 bg-slate-800/60 rounded-full overflow-hidden mt-1">
+              <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
           <div class="text-right">
@@ -212,7 +376,7 @@
         </div>
 
         <!-- Racha -->
-        <div class="bg-slate-900/90 border border-white/[0.08] rounded-xl px-2.5 py-1.5 flex items-center gap-2" title="Racha de aciertos seguidos">
+        <div class="surface-pill rounded-xl px-2.5 py-1.5 flex items-center gap-2" title="Racha de aciertos seguidos">
           <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.5 3.5 3.5 5 3.5 8.5a3.5 3.5 0 11-7 0c0-1.5.7-3 1.7-4.2C9.5 9.5 11 10 11 10s-.5-3.5 1-7z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a6.5 6.5 0 006.5-6.5c0-3.2-2-5.5-3.5-7.2" />
@@ -224,29 +388,28 @@
         </div>
 
         <!-- Vidas + Zen -->
-        <div class="bg-slate-900/90 border border-white/[0.08] rounded-xl px-2.5 py-1.5 flex items-center gap-2">
+        <div class="surface-pill rounded-xl px-2.5 py-1.5 flex items-center gap-2">
           <div id="hud-hearts" class="flex items-center gap-0.5"></div>
-          <button id="btn-zen-toggle" onclick="toggleZenMode()" class="arcade-btn text-[11px] font-bold px-2 py-1 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-300 hover:border-emerald-400/50 hover:text-emerald-300" title="Vidas infinitas para estudiar sin presión">
+          <button id="btn-zen-toggle" onclick="toggleZenMode()" class="arcade-btn text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-800/50 text-slate-300 hover:text-emerald-300" title="Vidas infinitas para estudiar sin presión">
             Zen: OFF
           </button>
         </div>
 
         <!-- Controles A- / A+ -->
-        <div class="hidden sm:flex items-center bg-slate-900 border border-white/[0.08] rounded-xl overflow-hidden">
-          <button onclick="adjustFontScale(-0.08)" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-300 hover:bg-slate-800 hover:text-white transition" title="Reducir tamaño de texto">A-</button>
-          <span class="w-px h-4 bg-slate-800"></span>
-          <button onclick="adjustFontScale(0.08)" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-300 hover:bg-slate-800 hover:text-white transition" title="Aumentar tamaño de texto">A+</button>
+        <div class="hidden sm:flex items-center surface-pill rounded-xl overflow-hidden">
+          <button onclick="adjustFontScale(-0.08)" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-300 hover:text-cyan-300 transition" title="Reducir tamaño de texto">A-</button>
+          <button onclick="adjustFontScale(0.08)" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-300 hover:text-cyan-300 transition" title="Aumentar tamaño de texto">A+</button>
         </div>
 
         <!-- Audio & Descarga -->
         <div class="flex items-center gap-1.5">
-          <button onclick="toggleAudioPanel()" class="arcade-btn p-2 rounded-xl bg-slate-900 border border-white/[0.08] hover:border-violet-500/50 text-violet-300 flex items-center gap-1.5 text-xs font-bold" title="Música ambiental de estudio y efectos">
+          <button onclick="toggleAudioPanel()" class="arcade-btn p-2 rounded-xl surface-pill text-cyan-300 flex items-center gap-1.5 text-xs font-bold" title="Música ambiental de estudio y efectos">
             <span id="audio-icon" class="inline-flex items-center">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19a3 3 0 11-6 0 3 3 0 016 0zm12-3a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </span>
             <span class="hidden md:inline">Audio</span>
           </button>
-          <button onclick="downloadStandaloneHTML()" class="arcade-btn p-2 rounded-xl bg-slate-900 border border-white/[0.08] hover:border-amber-500/50 text-amber-300 text-xs font-bold flex items-center gap-1" title="Guardar aplicación completa en un archivo HTML">
+          <button onclick="downloadStandaloneHTML()" class="arcade-btn p-2 rounded-xl surface-pill text-amber-300 text-xs font-bold flex items-center gap-1" title="Guardar aplicación completa en un archivo HTML">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
@@ -257,15 +420,15 @@
     </div>
 
     <!-- PANEL DESPLEGABLE DE AUDIO DE ESTUDIO -->
-    <div id="audio-panel" class="hidden border-t border-white/[0.08] bg-slate-950/95 px-4 py-3">
+    <div id="audio-panel" class="hidden px-4 py-3 bg-black/20">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <button onclick="toggleMusic()" class="arcade-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-violet-500/20 text-violet-300 border border-violet-400/40 hover:bg-violet-500/30 flex items-center gap-2">
+          <button onclick="toggleMusic()" class="arcade-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 flex items-center gap-2">
             <span id="music-status-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
             <span id="music-btn-label">Música: OFF</span>
           </button>
 
-          <select onchange="changeMusicTrack(this.value)" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:border-violet-400">
+          <select onchange="changeMusicTrack(this.value)" class="surface-pill text-slate-200 text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none">
             <option value="piano_violin">Piano &amp; Violín Tranquilo</option>
             <option value="lofi_rain">Lluvia Suave &amp; Piano Lo-Fi</option>
             <option value="nocturne_piano">Solo Piano Nocturno</option>
@@ -275,11 +438,11 @@
         <div class="flex items-center gap-4">
           <label class="flex items-center gap-2 text-xs text-slate-300 font-semibold">
             <span>Volumen</span>
-            <input type="range" min="0" max="100" value="45" oninput="updateMusicVolume(this.value)" class="w-24 sm:w-32 accent-violet-400 cursor-pointer" />
+            <input type="range" min="0" max="100" value="45" oninput="updateMusicVolume(this.value)" class="w-24 sm:w-32 accent-cyan-400 cursor-pointer" />
             <span id="music-vol-label" class="mono text-[11px] text-slate-400 w-8">45%</span>
           </label>
 
-          <button id="btn-sfx-toggle" onclick="toggleSFX()" class="arcade-btn px-3 py-1.5 rounded-xl font-bold text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+          <button id="btn-sfx-toggle" onclick="toggleSFX()" class="arcade-btn px-3 py-1.5 rounded-xl font-bold text-xs bg-emerald-500/15 text-emerald-300">
             SFX: ON
           </button>
         </div>
@@ -291,19 +454,19 @@
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
 
     <!-- ==================== VISTA 1: HUB DE 4 ÁREAS ACADÉMICAS ==================== -->
-    <section id="view-worlds" class="space-y-6 animate-pop">
+    <section id="view-worlds" class="space-y-6 bank-open">
 
-      <!-- Banner Superior + Modos Especiales Globales -->
-      <div class="glass-panel rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
-        <div class="absolute -right-14 -top-14 w-64 h-64 bg-violet-500/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-14 -bottom-14 w-64 h-64 bg-cyan-500/12 rounded-full blur-3xl pointer-events-none"></div>
+      <!-- Banner Superior + Modos Especiales Globales (sin bordes) -->
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-14 -top-14 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-14 -bottom-14 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-2.5 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 text-xs font-bold">
-              <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold">
+              <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
               <span>ACADEMIA ARCADE · BANCO INTEGRAL</span>
-              <span class="text-slate-500">·</span>
+              <span class="opacity-50">·</span>
               <span id="total-questions-badge" class="mono">Cargando...</span>
             </div>
             <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
@@ -314,54 +477,54 @@
             </p>
           </div>
 
-          <!-- Modos Especiales -->
+          <!-- Modos Especiales (sin bordes) -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 shrink-0">
-            <button onclick="startBossRush(25, null)" class="arcade-btn rounded-2xl bg-gradient-to-br from-amber-500/18 to-orange-600/15 border border-amber-400/35 hover:border-amber-300 p-4 text-left shadow-lg">
+            <button onclick="startBossRush(25, null)" class="arcade-btn rounded-2xl bg-amber-500/15 hover:bg-amber-500/20 p-4 text-left shadow-lg">
               <div class="flex items-center justify-between">
-                <span class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                <span class="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-300">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M14.5 6.5L18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg>
                 </span>
                 <span class="mono text-[10px] font-bold text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-md">GLOBAL</span>
               </div>
               <div class="font-display font-bold text-sm text-white mt-2.5">Boss Rush Rápido</div>
-              <div class="text-[11px] text-amber-200/75 mt-0.5">25 aleatorias de todo</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">25 aleatorias de todo</div>
             </button>
 
-            <button id="btn-area-boss-rush" onclick="startBossRushForCurrentArea()" class="arcade-btn rounded-2xl bg-gradient-to-br from-violet-500/18 to-fuchsia-600/15 border border-violet-400/35 hover:border-violet-300 p-4 text-left shadow-lg">
+            <button id="btn-area-boss-rush" onclick="startBossRushForCurrentArea()" class="arcade-btn rounded-2xl bg-sky-500/15 hover:bg-sky-500/20 p-4 text-left shadow-lg">
               <div class="flex items-center justify-between">
-                <span class="w-9 h-9 rounded-xl bg-violet-500/20 border border-violet-400/30 flex items-center justify-center text-violet-300">
+                <span class="w-9 h-9 rounded-xl bg-sky-500/20 flex items-center justify-center text-sky-300">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l2-9 5 4 2-6 2 6 5-4 2 9H3zm2 3h14"/></svg>
                 </span>
-                <span class="mono text-[10px] font-bold text-violet-300 bg-violet-500/20 px-2 py-0.5 rounded-md">POR ÁREA</span>
+                <span class="mono text-[10px] font-bold text-sky-300 bg-sky-500/20 px-2 py-0.5 rounded-md">POR ÁREA</span>
               </div>
               <div class="font-display font-bold text-sm text-white mt-2.5">Boss Rush de Área</div>
-              <div class="text-[11px] text-violet-200/75 mt-0.5" id="area-boss-subtitle">25 del área activa</div>
+              <div class="text-[11px] text-slate-300 mt-0.5" id="area-boss-subtitle">25 del área activa</div>
             </button>
 
-            <button onclick="startErrorReview()" class="arcade-btn rounded-2xl bg-gradient-to-br from-rose-500/15 to-pink-600/12 border border-rose-400/35 hover:border-rose-300 p-4 text-left shadow-lg">
+            <button onclick="startErrorReview()" class="arcade-btn rounded-2xl bg-rose-500/15 hover:bg-rose-500/20 p-4 text-left shadow-lg">
               <div class="flex items-center justify-between">
-                <span class="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-rose-300">
+                <span class="w-9 h-9 rounded-xl bg-rose-500/20 flex items-center justify-center text-rose-300">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 2A2.5 2.5 0 0112 4.5v15a2.5 2.5 0 01-4.96.44 2.5 2.5 0 01-2.96-3.08 3 3 0 01-.34-5.58 2.5 2.5 0 011.32-4.24 2.5 2.5 0 014.44-2.54M14.5 2A2.5 2.5 0 0012 4.5v15a2.5 2.5 0 004.96.44 2.5 2.5 0 002.96-3.08 3 3 0 00.34-5.58 2.5 2.5 0 00-1.32-4.24 2.5 2.5 0 00-4.44-2.54"/></svg>
                 </span>
                 <span id="error-count-badge" class="mono text-[10px] font-bold text-rose-300 bg-rose-500/20 px-2 py-0.5 rounded-md">0</span>
               </div>
               <div class="font-display font-bold text-sm text-white mt-2.5">Repaso de Errores</div>
-              <div class="text-[11px] text-rose-200/75 mt-0.5">Mazo de fallos guardados</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Mazo de fallos guardados</div>
             </button>
           </div>
         </div>
 
         <!-- Barra de Dominio Global -->
-        <div class="mt-6 pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="mt-6 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3 flex-1">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0">Dominio Total:</span>
-            <div class="flex-1 max-w-md h-2.5 bg-slate-900 rounded-full overflow-hidden border border-white/[0.06]">
-              <div id="global-mastery-bar" class="h-full bg-gradient-to-r from-violet-400 via-cyan-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+            <div class="flex-1 max-w-md h-2.5 bg-slate-800/50 rounded-full overflow-hidden">
+              <div id="global-mastery-bar" class="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
             </div>
             <span id="global-mastery-text" class="mono text-xs font-bold text-emerald-300">0 / 0</span>
           </div>
 
-          <button onclick="resetAllProgress()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-400 transition px-2.5 py-1 rounded-lg hover:bg-rose-500/10 self-start sm:self-auto">
+          <button onclick="resetAllProgress()" class="arcade-btn text-[11px] font-semibold text-slate-400 hover:text-rose-400 transition px-3 py-1.5 rounded-xl hover:bg-rose-500/10 self-start sm:self-auto">
             Reiniciar progreso
           </button>
         </div>
@@ -375,18 +538,18 @@
     </section>
 
     <!-- ==================== VISTA 2: ARENA DE JUEGO / QUIZ ==================== -->
-    <section id="view-arena" class="hidden max-w-4xl mx-auto space-y-4 animate-pop">
-      <!-- Barra superior de la arena -->
-      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+    <section id="view-arena" class="hidden max-w-4xl mx-auto space-y-4">
+      <!-- Barra superior de la arena (sin bordes) -->
+      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <button onclick="showWorldMap()" class="arcade-btn px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 border border-white/10">
+          <button onclick="showWorldMap()" class="arcade-btn px-3 py-2 rounded-xl bg-slate-800/40 hover:bg-slate-700/50 text-slate-200 text-xs font-bold flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             <span>Áreas</span>
           </button>
           <div>
             <div class="flex items-center gap-2">
-              <span id="arena-world-badge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-violet-500/20 text-violet-300 border border-violet-400/30">ÁREA</span>
-              <span id="arena-type-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-400/25">SUBTEMA</span>
+              <span id="arena-world-badge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300">ÁREA</span>
+              <span id="arena-type-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300">SUBTEMA</span>
             </div>
             <h2 id="arena-world-title" class="font-display font-extrabold text-sm sm:text-base text-white mt-0.5">Título de la Prueba</h2>
           </div>
@@ -394,17 +557,17 @@
 
         <!-- Selector rápido de pregunta + Temporizador Boss Rush + A-/A+ móvil -->
         <div class="flex items-center gap-2">
-          <div class="flex sm:hidden items-center bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
+          <div class="flex sm:hidden items-center surface-pill rounded-xl overflow-hidden">
             <button onclick="adjustFontScale(-0.08)" class="px-2 py-1.5 text-xs font-extrabold text-slate-300">A-</button>
             <button onclick="adjustFontScale(0.08)" class="px-2 py-1.5 text-xs font-extrabold text-slate-300">A+</button>
           </div>
 
-          <div id="boss-timer-box" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 mono text-xs font-bold">
+          <div id="boss-timer-box" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 mono text-xs font-bold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 1.5M9 2h6"/></svg>
             <span id="boss-timer-text">00:00</span>
           </div>
 
-          <div class="flex items-center gap-1.5 bg-slate-950/90 border border-white/10 rounded-xl px-2.5 py-1.5">
+          <div class="flex items-center gap-1.5 surface-pill rounded-xl px-2.5 py-1.5">
             <span class="text-[11px] text-slate-400 font-semibold hidden sm:inline">Pregunta:</span>
             <select id="question-jump-select" onchange="jumpToQuestion(parseInt(this.value, 10))" class="mono bg-transparent text-xs font-bold text-sky-300 focus:outline-none cursor-pointer"></select>
           </div>
@@ -412,115 +575,115 @@
       </div>
 
       <!-- Barra de progreso dentro del bloque -->
-      <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-white/[0.06]">
-        <div id="arena-progress-bar" class="h-full bg-gradient-to-r from-violet-400 via-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+      <div class="w-full h-2 bg-slate-800/40 rounded-full overflow-hidden">
+        <div id="arena-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
       </div>
 
-      <!-- TARJETA PRINCIPAL DE LA PREGUNTA -->
-      <div id="question-card" class="glass-panel rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
-          <span id="question-instruction" class="text-xs sm:text-sm font-bold text-violet-300 flex items-center gap-2">
+      <!-- TARJETA PRINCIPAL DE LA PREGUNTA (SIN BORDES) -->
+      <div id="question-card" class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
+          <span id="question-instruction" class="text-xs sm:text-sm font-bold text-cyan-300 flex items-center gap-2">
             <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
             <span>Selecciona la alternativa correcta:</span>
           </span>
-          <span id="question-source-tag" class="mono text-[11px] text-slate-400 bg-slate-950/90 px-2.5 py-1 rounded-lg border border-white/10">
+          <span id="question-source-tag" class="mono text-[11px] text-slate-400 bg-slate-800/40 px-2.5 py-1 rounded-lg">
             #1
           </span>
         </div>
 
-        <!-- Enunciado / Premisa -->
+        <!-- Enunciado / Premisa (sin cuadro ni borde) -->
         <div id="question-prompt" class="prompt-text scalable-prompt font-semibold text-slate-100">
           Cargando pregunta...
         </div>
 
         <!-- Pista del Oráculo -->
-        <div id="oracle-hint-box" class="hidden rounded-2xl bg-violet-500/15 border border-violet-400/40 p-3.5 text-xs sm:text-sm text-violet-200 flex items-start gap-2.5">
-          <span class="w-7 h-7 rounded-lg bg-violet-500/25 flex items-center justify-center text-violet-300 shrink-0">
+        <div id="oracle-hint-box" class="hidden rounded-2xl bg-sky-500/15 p-3.5 text-xs sm:text-sm text-sky-200 flex items-start gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-sky-500/25 flex items-center justify-center text-sky-300 shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
           </span>
           <div>
-            <div class="font-extrabold text-violet-300 uppercase text-[11px] tracking-wider">Visión del Oráculo</div>
+            <div class="font-extrabold text-sky-300 uppercase text-[11px] tracking-wider">Visión del Oráculo</div>
             <p id="oracle-hint-text" class="mt-0.5 leading-relaxed"></p>
           </div>
         </div>
 
-        <!-- Opciones A - E (barajadas automáticamente) -->
+        <!-- Opciones A - E (barajadas automáticamente, sin bordes) -->
         <div id="options-container" class="grid grid-cols-1 gap-3"></div>
 
-        <!-- Retroalimentación y Siguiente -->
-        <div id="feedback-bar" class="hidden rounded-2xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop">
+        <!-- Retroalimentación y Siguiente (sin bordes) -->
+        <div id="feedback-bar" class="hidden rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop">
           <div class="flex items-start gap-3">
             <span id="feedback-icon" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"></span>
             <div class="flex-1">
               <div id="feedback-title" class="font-extrabold text-sm sm:text-base">¡Excelente!</div>
               <div id="feedback-sub" class="text-xs sm:text-sm opacity-90 mt-0.5"></div>
-              <div id="feedback-proc" class="hidden mt-2.5 pt-2.5 border-t border-white/15 text-xs sm:text-sm leading-relaxed text-slate-100/95"></div>
+              <div id="feedback-proc" class="hidden mt-2.5 pt-2.5 text-xs sm:text-sm leading-relaxed opacity-95"></div>
             </div>
           </div>
-          <button id="btn-next-question" onclick="nextQuestion()" class="arcade-btn px-5 py-2.5 rounded-xl font-extrabold text-sm bg-white text-slate-950 hover:bg-violet-100 shadow-lg shrink-0 self-end sm:self-center">
+          <button id="btn-next-question" onclick="nextQuestion()" class="arcade-btn px-5 py-2.5 rounded-xl font-extrabold text-sm bg-cyan-500 text-slate-950 hover:bg-cyan-400 shadow-lg shrink-0 self-end sm:self-center">
             Siguiente →
           </button>
         </div>
       </div>
 
-      <!-- BARRA DE COMODINES / POWER-UPS -->
+      <!-- BARRA DE COMODINES / POWER-UPS (sin bordes) -->
       <div class="glass-panel rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-bold text-slate-400 mr-1">Comodines:</span>
 
-          <button id="btn-pu-5050" onclick="usePowerup5050()" class="arcade-btn px-3 py-2 rounded-xl bg-sky-500/15 border border-sky-400/35 hover:border-sky-300 text-sky-200 text-xs font-bold flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+          <button id="btn-pu-5050" onclick="usePowerup5050()" class="arcade-btn px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 text-xs font-bold flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>
             <span>50/50</span>
             <span id="count-5050" class="mono bg-sky-500/25 px-1.5 py-0.5 rounded text-[11px]">2</span>
           </button>
 
-          <button id="btn-pu-oracle" onclick="usePowerupOracle()" class="arcade-btn px-3 py-2 rounded-xl bg-violet-500/15 border border-violet-400/35 hover:border-violet-300 text-violet-200 text-xs font-bold flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+          <button id="btn-pu-oracle" onclick="usePowerupOracle()" class="arcade-btn px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 text-xs font-bold flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
             <span>Oráculo</span>
-            <span id="count-oracle" class="mono bg-violet-500/25 px-1.5 py-0.5 rounded text-[11px]">2</span>
+            <span id="count-oracle" class="mono bg-cyan-500/25 px-1.5 py-0.5 rounded text-[11px]">2</span>
           </button>
 
-          <button id="btn-pu-shield" onclick="usePowerupShield()" class="arcade-btn px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/35 hover:border-emerald-300 text-emerald-200 text-xs font-bold flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+          <button id="btn-pu-shield" onclick="usePowerupShield()" class="arcade-btn px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 text-xs font-bold flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>
             <span id="shield-label">Escudo</span>
             <span id="count-shield" class="mono bg-emerald-500/25 px-1.5 py-0.5 rounded text-[11px]">1</span>
           </button>
         </div>
 
-        <button onclick="buyPowerupPack()" class="arcade-btn px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/35 hover:border-amber-300 text-amber-200 text-xs font-bold flex items-center gap-1.5" title="Recarga +1 de cada comodín y +1 corazón por 120 XP">
+        <button onclick="buyPowerupPack()" class="arcade-btn px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs font-bold flex items-center gap-1.5" title="Recarga +1 de cada comodín y +1 corazón por 120 XP">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
           <span>Recargar Pack (120 XP)</span>
         </button>
       </div>
 
-      <div class="text-center text-[11px] text-slate-500">
-        Atajos: <span class="mono text-slate-400">[A-E]</span> o <span class="mono text-slate-400">[1-5]</span> para responder · <span class="mono text-slate-400">[Enter / Espacio]</span> para avanzar
+      <div class="text-center text-[11px] text-slate-400">
+        Atajos: <span class="mono font-bold">[A-E]</span> o <span class="mono font-bold">[1-5]</span> para responder · <span class="mono font-bold">[Enter / Espacio]</span> para avanzar
       </div>
     </section>
 
     <!-- ==================== VISTA 3: RESUMEN DE RONDA ==================== -->
-    <section id="view-summary" class="hidden max-w-2xl mx-auto animate-pop">
-      <div class="glass-panel rounded-3xl p-6 sm:p-9 text-center shadow-2xl space-y-6">
-        <div id="summary-trophy" class="mx-auto w-20 h-20 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-300"></div>
+    <section id="view-summary" class="hidden max-w-2xl mx-auto">
+      <div class="glass-panel rounded-3xl p-6 sm:p-9 text-center space-y-6">
+        <div id="summary-trophy" class="mx-auto w-20 h-20 rounded-2xl bg-amber-500/15 flex items-center justify-center text-amber-300"></div>
         <div>
           <h2 id="summary-title" class="font-display text-2xl sm:text-3xl font-extrabold text-white">¡Misión Completada!</h2>
           <p id="summary-subtitle" class="text-sm text-slate-400 mt-1">Resumen de tu sesión de estudio.</p>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="rounded-2xl bg-slate-950/90 border border-white/[0.08] p-3.5">
+          <div class="rounded-2xl surface-pill p-3.5">
             <div class="text-xs text-slate-400 font-semibold">Aciertos</div>
             <div id="summary-score" class="mono text-xl font-black text-emerald-400 mt-1">0/0</div>
           </div>
-          <div class="rounded-2xl bg-slate-950/90 border border-white/[0.08] p-3.5">
+          <div class="rounded-2xl surface-pill p-3.5">
             <div class="text-xs text-slate-400 font-semibold">Precisión</div>
             <div id="summary-accuracy" class="mono text-xl font-black text-sky-400 mt-1">0%</div>
           </div>
-          <div class="rounded-2xl bg-slate-950/90 border border-white/[0.08] p-3.5">
+          <div class="rounded-2xl surface-pill p-3.5">
             <div class="text-xs text-slate-400 font-semibold">Mejor Racha</div>
             <div id="summary-streak" class="mono text-xl font-black text-orange-400 mt-1">0</div>
           </div>
-          <div class="rounded-2xl bg-slate-950/90 border border-white/[0.08] p-3.5">
+          <div class="rounded-2xl surface-pill p-3.5">
             <div class="text-xs text-slate-400 font-semibold">XP Ganado</div>
             <div id="summary-xp" class="mono text-xl font-black text-amber-400 mt-1">+0</div>
           </div>
@@ -531,15 +694,15 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4l10 8-10 8V4zm14 1v14"/></svg>
             <span>Siguiente Parte</span>
           </button>
-          <button onclick="retryCurrentWorld()" class="arcade-btn px-5 py-3 rounded-2xl bg-violet-500 hover:bg-violet-400 text-white font-extrabold text-sm shadow-lg inline-flex items-center gap-2">
+          <button onclick="retryCurrentWorld()" class="arcade-btn px-5 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm shadow-lg inline-flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M1 4v6h6M23 20v-6h-6"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
             <span>Repetir Prueba</span>
           </button>
-          <button onclick="startErrorReview()" class="arcade-btn px-5 py-3 rounded-2xl bg-rose-500/20 border border-rose-400/40 hover:border-rose-300 text-rose-200 font-extrabold text-sm inline-flex items-center gap-2">
+          <button onclick="startErrorReview()" class="arcade-btn px-5 py-3 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-extrabold text-sm inline-flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 2A2.5 2.5 0 0112 4.5v15a2.5 2.5 0 01-4.96.44 2.5 2.5 0 01-2.96-3.08 3 3 0 01-.34-5.58 2.5 2.5 0 011.32-4.24 2.5 2.5 0 014.44-2.54M14.5 2A2.5 2.5 0 0012 4.5v15a2.5 2.5 0 004.96.44 2.5 2.5 0 002.96-3.08 3 3 0 00.34-5.58 2.5 2.5 0 00-1.32-4.24 2.5 2.5 0 00-4.44-2.54"/></svg>
             <span>Practicar Errores</span>
           </button>
-          <button onclick="showWorldMap()" class="arcade-btn px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm border border-white/10 inline-flex items-center gap-2">
+          <button onclick="showWorldMap()" class="arcade-btn px-5 py-3 rounded-2xl surface-pill text-slate-200 font-extrabold text-sm inline-flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg>
             <span>Volver a Áreas</span>
           </button>
@@ -549,14 +712,14 @@
 
   </main>
 
-  <!-- TOAST FLOTANTE -->
+  <!-- TOAST FLOTANTE (sin bordes) -->
   <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-3">
-    <div id="toast-content" class="px-4 py-3 rounded-2xl bg-slate-900/95 border border-violet-400/40 text-slate-100 text-xs sm:text-sm font-bold shadow-2xl backdrop-blur-md"></div>
+    <div id="toast-content" class="glass-panel px-4 py-3 rounded-2xl text-slate-100 text-xs sm:text-sm font-bold"></div>
   </div>
 
   <script>
 
-    const APP_VERSION = "2.0.0";
+    const APP_VERSION = "2.1.0";
 
     const VECTOR_ICONS = {
       book: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
@@ -1821,8 +1984,8 @@
         name: "Razonamiento Verbal",
         shortName: "Raz. Verbal",
         icon: "📖",
-        accent: "violet",
-        hex: "#8b5cf6",
+        accent: "sky",
+        hex: "#0ea5e9",
         description: "Analogías completas, Sinónimos y Antónimos (Contextuales y Lexicales) y Conceptualización de Tecnolectos.",
         categories: [
           {
@@ -2249,14 +2412,14 @@
         dot.classList.remove("bg-slate-500");
         dot.classList.add("bg-emerald-400", "animate-ping");
         label.textContent = "Música: ON";
-        icon.textContent = "🎻";
+        icon.innerHTML = svgIcon("musicOn", "w-4 h-4");
         showToast("🎻 Música de estudio activada");
       } else {
         AudioEngine.stopMusic();
         dot.classList.remove("bg-emerald-400", "animate-ping");
         dot.classList.add("bg-slate-500");
         label.textContent = "Música: OFF";
-        icon.textContent = "🎵";
+        icon.innerHTML = svgIcon("musicOn", "w-4 h-4");
       }
     }
 
@@ -2372,41 +2535,41 @@
       contentContainer.innerHTML = "";
 
       const tabThemes = {
-        violet: {
-          active: "border-violet-400 bg-gradient-to-br from-violet-600/30 to-slate-900 shadow-lg shadow-violet-500/20",
-          inactive: "border-slate-800 bg-slate-900/80 hover:border-violet-500/40",
-          pill: "bg-violet-500/20 text-violet-300 border-violet-400/30"
+        sky: {
+          active: "ring-2 ring-sky-400/70 shadow-lg shadow-sky-500/15",
+          inactive: "opacity-85 hover:opacity-100",
+          pill: "bg-sky-500/20 text-sky-300"
         },
         cyan: {
-          active: "border-cyan-400 bg-gradient-to-br from-cyan-600/30 to-slate-900 shadow-lg shadow-cyan-500/20",
-          inactive: "border-slate-800 bg-slate-900/80 hover:border-cyan-500/40",
-          pill: "bg-cyan-500/20 text-cyan-300 border-cyan-400/30"
+          active: "ring-2 ring-cyan-400/70 shadow-lg shadow-cyan-500/15",
+          inactive: "opacity-85 hover:opacity-100",
+          pill: "bg-cyan-500/20 text-cyan-300"
         },
         emerald: {
-          active: "border-emerald-400 bg-gradient-to-br from-emerald-600/30 to-slate-900 shadow-lg shadow-emerald-500/20",
-          inactive: "border-slate-800 bg-slate-900/80 hover:border-emerald-500/40",
-          pill: "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
+          active: "ring-2 ring-emerald-400/70 shadow-lg shadow-emerald-500/15",
+          inactive: "opacity-85 hover:opacity-100",
+          pill: "bg-emerald-500/20 text-emerald-300"
         },
         amber: {
-          active: "border-amber-400 bg-gradient-to-br from-amber-600/30 to-slate-900 shadow-lg shadow-amber-500/20",
-          inactive: "border-slate-800 bg-slate-900/80 hover:border-amber-500/40",
-          pill: "bg-amber-500/20 text-amber-300 border-amber-400/30"
+          active: "ring-2 ring-amber-400/70 shadow-lg shadow-amber-500/15",
+          inactive: "opacity-85 hover:opacity-100",
+          pill: "bg-amber-500/20 text-amber-300"
         }
       };
 
       ACADEMIC_AREAS.forEach(area => {
         const isSelected = area.id === state.activeAreaId;
-        const theme = tabThemes[area.accent] || tabThemes.violet;
+        const theme = tabThemes[area.accent] || tabThemes.sky;
         const areaQuestions = area.categories.reduce((acc, c) => acc + c.worlds.reduce((s, w) => s + w.questions.length, 0), 0);
 
         const tab = document.createElement("button");
-        tab.className = `arcade-btn rounded-2xl border p-3.5 sm:p-4 text-left transition flex flex-col justify-between gap-2 ${isSelected ? theme.active : theme.inactive}`;
+        tab.className = `arcade-btn area-tab card-stagger rounded-2xl p-3.5 sm:p-4 text-left flex flex-col justify-between gap-2 ${isSelected ? theme.active : theme.inactive}`; tab.style.setProperty("--stagger", ACADEMIC_AREAS.indexOf(area));
         tab.onclick = () => selectAcademicArea(area.id);
 
         tab.innerHTML = `
           <div class="flex items-center justify-between gap-2 w-full">
-            <span class="w-10 h-10 rounded-xl border ${theme.pill} flex items-center justify-center">${svgIcon(emojiToVector(area.icon), "w-5 h-5")}</span>
-            <span class="mono text-[10px] font-extrabold px-2 py-0.5 rounded-md border ${theme.pill}">
+            <span class="w-10 h-10 rounded-xl ${theme.pill} flex items-center justify-center">${svgIcon(emojiToVector(area.icon), "w-5 h-5")}</span>
+            <span class="mono text-[10px] font-extrabold px-2 py-0.5 rounded-md ${theme.pill}">
               ${areaQuestions > 0 ? areaQuestions + " PREG." : "PRONTO"}
             </span>
           </div>
@@ -2448,27 +2611,27 @@
       }
 
       const cardColorMap = {
-        violet: "border-violet-500/35 hover:border-violet-400 bg-gradient-to-br from-slate-900 to-violet-950/30",
-        purple: "border-purple-500/35 hover:border-purple-400 bg-gradient-to-br from-slate-900 to-purple-950/30",
-        indigo: "border-indigo-500/35 hover:border-indigo-400 bg-gradient-to-br from-slate-900 to-indigo-950/30",
-        sky: "border-sky-500/35 hover:border-sky-400 bg-gradient-to-br from-slate-900 to-sky-950/30",
-        rose: "border-rose-500/35 hover:border-rose-400 bg-gradient-to-br from-slate-900 to-rose-950/25",
-        fuchsia: "border-fuchsia-500/35 hover:border-fuchsia-400 bg-gradient-to-br from-slate-900 to-fuchsia-950/25",
-        emerald: "border-emerald-500/35 hover:border-emerald-400 bg-gradient-to-br from-slate-900 to-emerald-950/30",
-        cyan: "border-cyan-500/35 hover:border-cyan-400 bg-gradient-to-br from-slate-900 to-cyan-950/30",
-        teal: "border-teal-500/35 hover:border-teal-400 bg-gradient-to-br from-slate-900 to-teal-950/30"
+        violet: "hover:ring-2 hover:ring-sky-400/50",
+        purple: "hover:ring-2 hover:ring-cyan-400/50",
+        indigo: "hover:ring-2 hover:ring-sky-400/50",
+        sky: "hover:ring-2 hover:ring-sky-400/50",
+        rose: "hover:ring-2 hover:ring-rose-400/50",
+        fuchsia: "hover:ring-2 hover:ring-teal-400/50",
+        emerald: "hover:ring-2 hover:ring-emerald-400/50",
+        cyan: "hover:ring-2 hover:ring-cyan-400/50",
+        teal: "hover:ring-2 hover:ring-teal-400/50"
       };
 
       const badgeColorMap = {
-        violet: "bg-violet-500/20 text-violet-300 border-violet-400/30",
-        purple: "bg-purple-500/20 text-purple-300 border-purple-400/30",
-        indigo: "bg-indigo-500/20 text-indigo-300 border-indigo-400/30",
-        sky: "bg-sky-500/20 text-sky-300 border-sky-400/30",
-        rose: "bg-rose-500/20 text-rose-300 border-rose-400/30",
-        fuchsia: "bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/30",
-        emerald: "bg-emerald-500/20 text-emerald-300 border-emerald-400/30",
-        cyan: "bg-cyan-500/20 text-cyan-300 border-cyan-400/30",
-        teal: "bg-teal-500/20 text-teal-300 border-teal-400/30"
+        violet: "bg-sky-500/20 text-sky-300",
+        purple: "bg-cyan-500/20 text-cyan-300",
+        indigo: "bg-sky-500/20 text-sky-300",
+        sky: "bg-sky-500/20 text-sky-300",
+        rose: "bg-rose-500/20 text-rose-300",
+        fuchsia: "bg-teal-500/20 text-teal-300",
+        emerald: "bg-emerald-500/20 text-emerald-300",
+        cyan: "bg-cyan-500/20 text-cyan-300",
+        teal: "bg-teal-500/20 text-teal-300"
       };
 
       activeArea.categories.forEach(cat => {
@@ -2490,14 +2653,14 @@
           const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
           const card = document.createElement("button");
-          card.className = `arcade-btn rounded-2xl border p-5 text-left shadow-xl flex flex-col justify-between gap-4 ${cardColorMap[w.badgeColor] || cardColorMap.violet}`;
+          card.className = `arcade-btn world-card card-stagger rounded-2xl p-5 text-left flex flex-col justify-between gap-4 ${cardColorMap[w.badgeColor] || cardColorMap.sky}`; card.style.setProperty("--stagger", cat.worlds.indexOf(w));
           card.onclick = () => startWorld(w.id);
 
           card.innerHTML = `
             <div class="space-y-2.5 w-full">
               <div class="flex items-center justify-between gap-2">
-                <span class="w-10 h-10 rounded-xl border ${badgeColorMap[w.badgeColor] || badgeColorMap.violet} flex items-center justify-center">${svgIcon(emojiToVector(w.icon), "w-5 h-5")}</span>
-                <span class="mono text-[10px] font-extrabold px-2.5 py-0.5 rounded-lg border ${badgeColorMap[w.badgeColor] || badgeColorMap.violet}">${w.badge} · ${total} PREG.</span>
+                <span class="w-10 h-10 rounded-xl ${badgeColorMap[w.badgeColor] || badgeColorMap.sky} flex items-center justify-center">${svgIcon(emojiToVector(w.icon), "w-5 h-5")}</span>
+                <span class="mono text-[10px] font-extrabold px-2.5 py-0.5 rounded-lg ${badgeColorMap[w.badgeColor] || badgeColorMap.sky}">${w.badge} · ${total} PREG.</span>
               </div>
               <div>
                 <h3 class="font-extrabold text-base sm:text-lg text-white leading-snug">${w.title}</h3>
@@ -2505,13 +2668,13 @@
               </div>
             </div>
 
-            <div class="w-full space-y-1.5 pt-2 border-t border-white/5">
+            <div class="w-full space-y-1.5 pt-2 ">
               <div class="flex items-center justify-between text-xs font-bold">
                 <span class="text-slate-400">Progreso</span>
                 <span class="mono ${pct === 100 ? 'text-emerald-400' : 'text-sky-300'}">${done}/${total} (${pct}%)</span>
               </div>
               <div class="w-full h-2 bg-slate-950/90 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-violet-400 to-emerald-400 transition-all duration-300" style="width: ${pct}%"></div>
+                <div class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width: ${pct}%"></div>
               </div>
             </div>
           `;
@@ -2522,11 +2685,27 @@
 
     function showWorldMap() {
       stopBossTimer();
-      document.getElementById("view-worlds").classList.remove("hidden");
-      document.getElementById("view-arena").classList.add("hidden");
-      document.getElementById("view-summary").classList.add("hidden");
-      renderAreaTabsAndContent();
-      updateHUD();
+      const vw = document.getElementById("view-worlds");
+      const va = document.getElementById("view-arena");
+      const vs = document.getElementById("view-summary");
+      const activeOut = !va.classList.contains("hidden") ? va : (!vs.classList.contains("hidden") ? vs : null);
+      const revealMap = () => {
+        va.classList.add("hidden");
+        vs.classList.add("hidden");
+        va.classList.remove("bank-close", "bank-open");
+        vs.classList.remove("bank-close", "bank-open");
+        vw.classList.remove("hidden", "bank-close");
+        vw.classList.add("bank-open");
+        renderAreaTabsAndContent();
+        updateHUD();
+      };
+      if (activeOut) {
+        activeOut.classList.remove("bank-open");
+        activeOut.classList.add("bank-close");
+        setTimeout(revealMap, 180);
+      } else {
+        revealMap();
+      }
     }
 
     /* ============================================================================
@@ -2690,9 +2869,14 @@
         timerInterval: null
       };
 
-      document.getElementById("view-worlds").classList.add("hidden");
-      document.getElementById("view-summary").classList.add("hidden");
-      document.getElementById("view-arena").classList.remove("hidden");
+      const vw = document.getElementById("view-worlds");
+      const va = document.getElementById("view-arena");
+      const vs = document.getElementById("view-summary");
+      vw.classList.add("hidden");
+      vs.classList.add("hidden");
+      va.classList.remove("hidden", "bank-close", "bank-open");
+      void va.offsetWidth;
+      va.classList.add("bank-open");
 
       document.getElementById("arena-world-badge").textContent = badge;
       document.getElementById("arena-world-title").textContent = title;
@@ -2786,11 +2970,11 @@
       mappedOpts.forEach((optObj, idx) => {
         const btn = document.createElement("button");
         btn.id = `opt-btn-${idx}`;
-        btn.className = "arcade-btn w-full text-left p-3.5 sm:p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-violet-400/60 hover:bg-slate-800/70 flex items-center gap-3.5 group";
+        btn.className = "arcade-btn opt-card card-stagger w-full text-left p-3.5 sm:p-4 rounded-2xl hover:ring-2 hover:ring-cyan-400/50 flex items-center gap-3.5 group"; btn.style.setProperty("--stagger", idx);
         btn.onclick = () => selectAnswer(idx);
 
         btn.innerHTML = `
-          <span class="mono w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 group-hover:border-violet-400 group-hover:text-violet-300 flex items-center justify-center text-xs font-extrabold text-slate-300 shrink-0 transition">
+          <span class="mono w-9 h-9 rounded-xl bg-slate-800/40 group-hover:bg-cyan-500/20 group-hover:text-cyan-300 flex items-center justify-center text-xs font-extrabold text-slate-300 shrink-0 transition">
             ${letters[idx]}
           </span>
           <span class="scalable-option font-semibold text-slate-200 group-hover:text-white">
@@ -2833,13 +3017,11 @@
         btn.classList.remove("hover:border-violet-400/60", "hover:bg-slate-800/70");
 
         if (optObj.isCorrect) {
-          btn.classList.remove("bg-slate-950/90", "border-slate-800");
-          btn.classList.add("bg-emerald-500/20", "border-emerald-400", "text-emerald-100", "shadow-lg", "shadow-emerald-500/15");
-          btn.querySelector("span").classList.add("bg-emerald-500", "text-slate-950", "border-emerald-300");
+          btn.classList.add("anim-correct", "!bg-emerald-500/25", "text-emerald-100");
+          btn.querySelector("span").classList.add("!bg-emerald-500", "!text-slate-950");
         } else if (idx === chosenIdx && !isCorrect) {
-          btn.classList.remove("bg-slate-950/90", "border-slate-800");
-          btn.classList.add("bg-rose-500/20", "border-rose-400", "text-rose-100", "animate-shake");
-          btn.querySelector("span").classList.add("bg-rose-500", "text-white", "border-rose-300");
+          btn.classList.add("animate-shake", "!bg-rose-500/25", "text-rose-100");
+          btn.querySelector("span").classList.add("!bg-rose-500", "!text-white");
         } else {
           btn.classList.add("opacity-50");
         }
@@ -2885,7 +3067,7 @@
         state.mastered[q.uid] = true;
         state.errors = state.errors.filter(id => id !== q.uid);
 
-        feedbackBar.className = "rounded-2xl p-4 border border-emerald-400/40 bg-emerald-500/15 text-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop";
+        feedbackBar.className = "fb-ok rounded-2xl p-4 bg-emerald-500/15 text-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop";
         fbIcon.className = "w-9 h-9 rounded-xl bg-emerald-500/25 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0"; fbIcon.innerHTML = svgIcon("check", "w-5 h-5");
         fbTitle.textContent = `¡Correcto! +${gainedXP} XP (Racha ${state.streak} · x${mult.toFixed(1)})`;
         fbSub.textContent = `Clave verificada: ${correctLabel}`;
@@ -2901,7 +3083,7 @@
           state.hearts = Math.max(0, state.hearts - 1);
         }
 
-        feedbackBar.className = "rounded-2xl p-4 border border-rose-400/40 bg-rose-500/15 text-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop";
+        feedbackBar.className = "fb-err rounded-2xl p-4 bg-rose-500/15 text-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop";
         fbIcon.className = "w-9 h-9 rounded-xl bg-rose-500/25 border border-rose-400/40 flex items-center justify-center text-rose-300 shrink-0"; fbIcon.innerHTML = svgIcon("alert", "w-5 h-5");
         fbTitle.textContent = state.zenMode ? "Respuesta incorrecta (Modo Zen)" : `Incorrecto · Vidas restantes: ${state.hearts}`;
         fbSub.textContent = `La respuesta correcta era: ${correctLabel}`;
@@ -2958,6 +3140,24 @@
       }
 
       updateHUD();
+    }
+
+    
+    function setTheme(themeName) {
+      const valid = ["oled", "aero-dark", "aero-light"];
+      const t = valid.includes(themeName) ? themeName : "oled";
+      document.body.setAttribute("data-theme", t);
+      state.theme = t;
+      saveState();
+      valid.forEach(id => {
+        const btn = document.getElementById(`theme-btn-${id}`);
+        if (!btn) return;
+        if (id === t) {
+          btn.className = "arcade-btn px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 bg-cyan-500 text-slate-950 shadow-md";
+        } else {
+          btn.className = "arcade-btn px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 text-slate-400 hover:text-cyan-300";
+        }
+      });
     }
 
     function toggleZenMode() {
@@ -3098,6 +3298,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       document.documentElement.style.setProperty("--q-scale", state.fontScale || 1);
+      setTheme(state.theme || "oled");
       renderAreaTabsAndContent();
       updateHUD();
     });
