@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRIVIA QUEST · Academia Arcade v2.3.0</title>
+  <title>TRIVIA QUEST · Academia Arcade v2.3.1</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -332,7 +332,7 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-cyan-300 transition">TRIVIA QUEST</span>
               <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300">Academia Arcade</span>
-              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.3.0</span>
+              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.3.1</span>
             </div>
             <p class="text-[11px] text-slate-400 hidden sm:block">4 Áreas Académicas · Banco Preuniversitario</p>
           </div>
@@ -756,7 +756,7 @@
 
   <script>
 
-    const APP_VERSION = "2.3.0";
+    const APP_VERSION = "2.3.1";
 
     const VECTOR_ICONS = {
       book: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
@@ -2151,15 +2151,15 @@
             subtitle: "Banco ampliado con enunciados en texto, figuras recortadas y procedimientos",
             worlds: [
               { id: "rm_2_1", title: "Examen RM II-I", subtitle: "24 preguntas con procedimiento", badge: "RM II-I", badgeColor: "cyan", icon: "🧮", chunk: "rm_2", questionCount: 24, questions: [] },
-              { id: "rm_2_2", title: "Examen RM II-II", subtitle: "23 preguntas con procedimiento", badge: "RM II-II", badgeColor: "cyan", icon: "🧮", chunk: "rm_2", questionCount: 23, questions: [] },
+              { id: "rm_2_2", title: "Examen RM II-II", subtitle: "23 preguntas con procedimiento", badge: "RM II-II", badgeColor: "cyan", icon: "🧮", chunk: "rm_2", questionCount: 24, questions: [] },
               { id: "rm_2_3", title: "Examen RM II-III", subtitle: "23 preguntas con procedimiento", badge: "RM II-III", badgeColor: "sky", icon: "📐", chunk: "rm_2", questionCount: 23, questions: [] },
               { id: "rm_2_4", title: "Examen RM II-IV", subtitle: "24 preguntas con procedimiento", badge: "RM II-IV", badgeColor: "sky", icon: "📐", chunk: "rm_2", questionCount: 24, questions: [] },
               { id: "rm_3_1", title: "Examen RM III-I", subtitle: "50 preguntas", badge: "RM III-I", badgeColor: "teal", icon: "⚡", chunk: "rm_3", questionCount: 50, questions: [] },
-              { id: "rm_3_2", title: "Examen RM III-II", subtitle: "46 preguntas", badge: "RM III-II", badgeColor: "teal", icon: "⚡", chunk: "rm_3", questionCount: 46, questions: [] },
+              { id: "rm_3_2", title: "Examen RM III-II", subtitle: "46 preguntas", badge: "RM III-II", badgeColor: "teal", icon: "⚡", chunk: "rm_3", questionCount: 47, questions: [] },
               { id: "rm_3_3", title: "Examen RM III-III", subtitle: "74 preguntas", badge: "RM III-III", badgeColor: "teal", icon: "🎯", chunk: "rm_3", questionCount: 74, questions: [] },
               { id: "rm_4_1", title: "Examen RM IV-I", subtitle: "50 preguntas con procedimiento", badge: "RM IV-I", badgeColor: "sky", icon: "🧮", chunk: "rm_4", questionCount: 50, questions: [] },
               { id: "rm_4_2", title: "Examen RM IV-II", subtitle: "41 preguntas con procedimiento", badge: "RM IV-II", badgeColor: "sky", icon: "📐", chunk: "rm_4", questionCount: 41, questions: [] },
-              { id: "rm_4_3", title: "Examen RM IV-III", subtitle: "14 preguntas con procedimiento", badge: "RM IV-III", badgeColor: "cyan", icon: "🎯", chunk: "rm_4", questionCount: 14, questions: [] }
+              { id: "rm_4_3", title: "Examen RM IV-III", subtitle: "14 preguntas con procedimiento", badge: "RM IV-III", badgeColor: "cyan", icon: "🎯", chunk: "rm_4", questionCount: 15, questions: [] }
             ]
           },
           {
@@ -2197,15 +2197,15 @@
               { id: "psico_i", title: "Psicología · Banco I", subtitle: "47 preguntas adicionales", badge: "PSICO I", badgeColor: "emerald", icon: "🧠", chunk: "ciencias_psico", questionCount: 47, questions: [] },
               { id: "psico_unt_1", title: "Psicología UNT · I", subtitle: "80 preguntas con explicación", badge: "PSICO UNT I", badgeColor: "teal", icon: "🧠", chunk: "ciencias_psico", questionCount: 80, questions: [] },
               { id: "psico_unt_2", title: "Psicología UNT · II", subtitle: "83 preguntas con explicación", badge: "PSICO UNT II", badgeColor: "teal", icon: "🧠", chunk: "ciencias_psico", questionCount: 83, questions: [] },
-              { id: "psico_unt_3", title: "Psicología UNT · III", subtitle: "58 preguntas con explicación", badge: "PSICO UNT III", badgeColor: "teal", icon: "🧠", chunk: "ciencias_psico", questionCount: 58, questions: [] }
+              { id: "psico_unt_3", title: "Psicología UNT · III", subtitle: "58 preguntas con explicación", badge: "PSICO UNT III", badgeColor: "teal", icon: "🧠", chunk: "ciencias_psico", questionCount: 59, questions: [] }
             ]
           },
           {
             title: "BIOLOGÍA PREUNIVERSITARIA",
             subtitle: "Exámenes de admisión Biología Tumbes I y II",
             worlds: [
-              { id: "bio_1", title: "Biología Tumbes · I", subtitle: "64 preguntas con explicación", badge: "BIOLOGÍA I", badgeColor: "emerald", icon: "🧬", chunk: "ciencias_bio", questionCount: 64, questions: [] },
-              { id: "bio_2", title: "Biología Tumbes · II", subtitle: "84 preguntas", badge: "BIOLOGÍA II", badgeColor: "emerald", icon: "🔬", chunk: "ciencias_bio", questionCount: 84, questions: [] }
+              { id: "bio_1", title: "Biología Tumbes · I", subtitle: "64 preguntas con explicación", badge: "BIOLOGÍA I", badgeColor: "emerald", icon: "🧬", chunk: "ciencias_bio", questionCount: 63, questions: [] },
+              { id: "bio_2", title: "Biología Tumbes · II", subtitle: "84 preguntas", badge: "BIOLOGÍA II", badgeColor: "emerald", icon: "🔬", chunk: "ciencias_bio", questionCount: 82, questions: [] }
             ]
           },
           {
@@ -2215,16 +2215,16 @@
               { id: "quim_t2", title: "Química Tumbes · II", subtitle: "30 preguntas con procedimiento", badge: "QUÍMICA II", badgeColor: "cyan", icon: "🔬", chunk: "ciencias_quimica", questionCount: 30, questions: [] },
               { id: "quim_t3", title: "Química Tumbes · III", subtitle: "35 preguntas con procedimiento", badge: "QUÍMICA III", badgeColor: "cyan", icon: "🔬", chunk: "ciencias_quimica", questionCount: 35, questions: [] },
               { id: "quim_t4", title: "Química Tumbes · IV", subtitle: "44 preguntas con procedimiento", badge: "QUÍMICA IV", badgeColor: "cyan", icon: "🔬", chunk: "ciencias_quimica", questionCount: 44, questions: [] },
-              { id: "quim_teo1", title: "Química Teórico · I", subtitle: "44 preguntas con explicación", badge: "TEÓRICO I", badgeColor: "teal", icon: "💎", chunk: "ciencias_quimica", questionCount: 44, questions: [] },
-              { id: "quim_teo2", title: "Química Teórico · II", subtitle: "69 preguntas", badge: "TEÓRICO II", badgeColor: "teal", icon: "💎", chunk: "ciencias_quimica", questionCount: 69, questions: [] }
+              { id: "quim_teo1", title: "Química Teórico · I", subtitle: "44 preguntas con explicación", badge: "TEÓRICO I", badgeColor: "teal", icon: "💎", chunk: "ciencias_quimica", questionCount: 43, questions: [] },
+              { id: "quim_teo2", title: "Química Teórico · II", subtitle: "69 preguntas", badge: "TEÓRICO II", badgeColor: "teal", icon: "💎", chunk: "ciencias_quimica", questionCount: 61, questions: [] }
             ]
           },
           {
             title: "FÍSICA PREUNIVERSITARIA",
             subtitle: "Banco de Física I y II (problemas gráficos y teóricos)",
             worlds: [
-              { id: "fisica_1", title: "Física · Banco I", subtitle: "155 preguntas", badge: "FÍSICA I", badgeColor: "sky", icon: "⚡", chunk: "ciencias_fisica_1", questionCount: 155, questions: [] },
-              { id: "fisica_2", title: "Física · Banco II", subtitle: "90 preguntas", badge: "FÍSICA II", badgeColor: "sky", icon: "🔭", chunk: "ciencias_fisica_2", questionCount: 90, questions: [] }
+              { id: "fisica_1", title: "Física · Banco I", subtitle: "155 preguntas", badge: "FÍSICA I", badgeColor: "sky", icon: "⚡", chunk: "ciencias_fisica_1", questionCount: 153, questions: [] },
+              { id: "fisica_2", title: "Física · Banco II", subtitle: "90 preguntas", badge: "FÍSICA II", badgeColor: "sky", icon: "🔭", chunk: "ciencias_fisica_2", questionCount: 87, questions: [] }
             ]
           }
         ]
