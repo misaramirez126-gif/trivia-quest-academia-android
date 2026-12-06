@@ -33,18 +33,18 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/trivia-quest-academia-v2.3.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/trivia-quest-academia-v2.3.1.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: trivia-quest-academia-apk
-          path: dist/trivia-quest-academia-v2.3.0.apk
+          path: dist/trivia-quest-academia-v2.3.1.apk
 
       - name: Publish APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.3.0
-          name: "v2.3.0 · Android APK (OTA Updater)"
-          body: "APK v2.3.0 con sistema de actualización OTA automática dentro de la app."
-          files: dist/trivia-quest-academia-v2.3.0.apk
+          tag_name: v2.3.1
+          name: "v2.3.1 · Android APK (Opciones en texto + Figuras recortadas)"
+          body: "APK v2.3.1 con alternativas extraídas a texto, claves verificadas y figuras recortadas."
+          files: dist/trivia-quest-academia-v2.3.1.apk
