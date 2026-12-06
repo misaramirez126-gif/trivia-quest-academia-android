@@ -208,6 +208,7 @@ public class MainActivity extends AppCompatActivity {
                     File dir = new File(getExternalFilesDir(null), "updates");
                     if (!dir.exists()) dir.mkdirs();
                     File outApk = new File(dir, "trivia-quest-" + version + ".apk");
+                    if (outApk.exists()) outApk.delete();
 
                     HttpURLConnection conn = (HttpURLConnection) new URL(apkUrl).openConnection();
                     conn.setInstanceFollowRedirects(true);
