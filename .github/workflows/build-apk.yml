@@ -41,18 +41,18 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.3.3.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.3.4.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: trivia-quest-academia-apk
-          path: dist/trivia-quest-academia-v2.3.3.apk
+          path: dist/trivia-quest-academia-v2.3.4.apk
 
       - name: Publish APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.3.3
-          name: "v2.3.3 · Android APK (Firma Persistente OTA)"
-          body: "APK v2.3.3 firmado con keystore persistente para permitir actualizaciones OTA directas sin desinstalar."
-          files: dist/trivia-quest-academia-v2.3.3.apk
+          tag_name: v2.3.4
+          name: "v2.3.4 · Android APK (Bancos Historia y Geografía)"
+          body: "APK v2.3.4 con 9 nuevos bancos de Historia (Sem 7-11) y Geografía (Sem 7, 9-11), 356 preguntas sin duplicados y firma persistente OTA."
+          files: dist/trivia-quest-academia-v2.3.4.apk
