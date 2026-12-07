@@ -41,18 +41,18 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.3.6.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.3.7.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: trivia-quest-academia-apk
-          path: dist/trivia-quest-academia-v2.3.6.apk
+          path: dist/trivia-quest-academia-v2.3.7.apk
 
       - name: Publish APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.3.6
-          name: "v2.3.6 · Android APK (Fix claves/opciones de imagen)"
-          body: "APK v2.3.6: corrige el barajado de opciones tipo a)-e) en preguntas con alternativas en imagen (Matemática, RM, Física, Química y RV)."
-          files: dist/trivia-quest-academia-v2.3.6.apk
+          tag_name: v2.3.7
+          name: "v2.3.7 · Android APK (Matemática opciones reales)"
+          body: "APK v2.3.7: recorta las alternativas de las imágenes de Matemática Preuniversitaria (CAEPU 1–9) y las muestra como opciones reales barajables en la app."
+          files: dist/trivia-quest-academia-v2.3.7.apk
