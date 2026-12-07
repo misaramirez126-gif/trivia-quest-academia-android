@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRIVIA QUEST · Academia Arcade v2.3.7</title>
+  <title>UNTUPRO · Academia Preuniversitaria v2.4.0</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -315,6 +315,41 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+
+    /* ==================== MODO CARRERA TURBO ==================== */
+    .race-asphalt {
+      position: relative;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.85) 0%, rgba(2, 6, 23, 0.92) 100%);
+      overflow: hidden;
+    }
+    body[data-theme="aero-light"] .race-asphalt {
+      background: linear-gradient(180deg, rgba(51, 65, 85, 0.88) 0%, rgba(30, 41, 59, 0.94) 100%);
+    }
+    @keyframes roadScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: -48px 0; }
+    }
+    .race-lane-divider {
+      height: 2px;
+      background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0 18px, transparent 18px 36px);
+      background-size: 48px 2px;
+      animation: roadScroll 0.85s linear infinite;
+    }
+    .race-car-mover {
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes nitroFlame {
+      0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.95; }
+      50% { transform: scaleX(1.45) scaleY(1.15); opacity: 0.7; }
+    }
+    .nitro-flame {
+      display: none;
+      transform-origin: right center;
+      animation: nitroFlame 0.16s ease-in-out infinite;
+    }
+    .nitro-active .nitro-flame {
+      display: block;
+    }
   </style>
 </head>
 <body data-theme="oled" class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -332,9 +367,9 @@
           </div>
           <div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-cyan-300 transition">TRIVIA QUEST</span>
-              <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300">Academia Arcade</span>
-              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.3.7</span>
+              <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-cyan-300 transition">UNTUPRO</span>
+              <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300">Academia PreU</span>
+              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.4.0</span>
             </div>
             <p class="text-[11px] text-slate-400 hidden sm:block">4 Áreas Académicas · Banco Preuniversitario</p>
           </div>
@@ -479,7 +514,18 @@
           </div>
 
           <!-- Modos Especiales (sin bordes) -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 shrink-0">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 shrink-0">
+            <button onclick="startRaceForCurrentArea()" class="arcade-btn rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/20 p-4 text-left shadow-lg">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-xl bg-emerald-500/25 flex items-center justify-center text-emerald-300">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13l2-5a2 2 0 011.9-1.3h10.2A2 2 0 0119 8l2 5M3 13v5a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-5M3 13h18"/><circle cx="7" cy="15" r="1"/><circle cx="17" cy="15" r="1"/></svg>
+                </span>
+                <span class="mono text-[10px] font-bold text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-md">TURBO</span>
+              </div>
+              <div class="font-display font-bold text-sm text-white mt-2.5">Modo Carrera</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Carritos + repaso rápido</div>
+            </button>
+
             <button onclick="startBossRush(25, null)" class="arcade-btn rounded-2xl bg-amber-500/15 hover:bg-amber-500/20 p-4 text-left shadow-lg">
               <div class="flex items-center justify-between">
                 <span class="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-300">
@@ -578,6 +624,53 @@
       <!-- Barra de progreso dentro del bloque -->
       <div class="w-full h-2 bg-slate-800/40 rounded-full overflow-hidden">
         <div id="arena-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- PISTA DE CARRERA TURBO (SOLO EN MODO CARRERA) -->
+      <div id="race-track-panel" class="hidden glass-panel rounded-2xl p-3 sm:p-4 space-y-2.5 animate-pop">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-extrabold uppercase tracking-wider text-[10px]">Carrera Turbo</span>
+            <span class="mono font-bold text-cyan-300">⚡ <span id="race-speed">120</span> km/h</span>
+            <span class="mono font-bold text-amber-300" title="Preguntas falladas que volverán a salir para fijarlas">🔁 Repaso: <span id="race-requeue-count">0</span></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="mono text-[11px] text-slate-300" id="race-pct-label">Tú 0% · Rival 0%</span>
+            <button id="btn-race-auto" onclick="toggleRaceAutoAdvance()" class="arcade-btn px-2 py-1 rounded-lg bg-slate-800/60 text-[11px] font-bold text-slate-300 hover:text-cyan-300">
+              Auto-Avance: OFF
+            </button>
+          </div>
+        </div>
+        <div class="race-asphalt rounded-xl px-3 py-2.5 space-y-2">
+          <!-- Meta a la derecha -->
+          <div class="absolute right-2.5 top-0 bottom-0 w-2 opacity-80" style="background-image: repeating-conic-gradient(#ffffff 0% 25%, #0f172a 0% 50%); background-size: 8px 8px;"></div>
+          <!-- Carril Jugador -->
+          <div class="relative h-6 flex items-center pr-8">
+            <div id="race-car-player" class="race-car-mover absolute top-0 flex items-center" style="left: 0%">
+              <span class="nitro-flame w-4 h-2.5 rounded-l-full bg-gradient-to-r from-amber-400 via-orange-500 to-cyan-300 mr-0.5"></span>
+              <svg class="w-9 h-6 drop-shadow-[0_0_8px_rgba(34,211,238,0.65)]" viewBox="0 0 48 28" fill="none">
+                <rect x="6" y="9" width="34" height="12" rx="5" fill="#06b6d4"/>
+                <path d="M14 9L20 3H31L36 9H14Z" fill="#67e8f9"/>
+                <rect x="37" y="12" width="4" height="5" rx="1.5" fill="#fef08a"/>
+                <circle cx="14" cy="21" r="4.2" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
+                <circle cx="33" cy="21" r="4.2" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="race-lane-divider"></div>
+          <!-- Carril Rival IA -->
+          <div class="relative h-6 flex items-center pr-8">
+            <div id="race-car-rival" class="race-car-mover absolute top-0 flex items-center" style="left: 0%">
+              <svg class="w-9 h-6 drop-shadow-[0_0_6px_rgba(244,63,94,0.5)]" viewBox="0 0 48 28" fill="none">
+                <rect x="6" y="9" width="34" height="12" rx="5" fill="#f43f5e"/>
+                <path d="M14 9L20 3H31L36 9H14Z" fill="#fda4af"/>
+                <rect x="37" y="12" width="4" height="5" rx="1.5" fill="#fde047"/>
+                <circle cx="14" cy="21" r="4.2" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
+                <circle cx="33" cy="21" r="4.2" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- TARJETA PRINCIPAL DE LA PREGUNTA (SIN BORDES) -->
@@ -758,7 +851,7 @@
 
   <script>
 
-    const APP_VERSION = "2.3.7";
+    const APP_VERSION = "2.4.0";
 
     const VECTOR_ICONS = {
       book: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
@@ -2610,6 +2703,24 @@ title: "LENGUA Y LITERATURA",
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
           osc.start(now);
           osc.stop(now + 0.28);
+        } else if (type === "nitro") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(920, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === "finish") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          osc.frequency.setValueAtTime(1046.5, now + 0.3);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.start(now);
+          osc.stop(now + 0.58);
         }
       }
     };
@@ -2893,6 +3004,11 @@ title: "LENGUA Y LITERATURA",
               <div class="w-full h-2 bg-slate-950/90 rounded-full overflow-hidden">
                 <div class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width: ${pct}%"></div>
               </div>
+              <div class="pt-1.5 flex justify-end">
+                <span role="button" tabindex="0" onclick="event.stopPropagation(); startRaceWorld('${w.id}')" class="arcade-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-extrabold">
+                  🏎️ Carrera
+                </span>
+              </div>
             </div>
           `;
           grid.appendChild(card);
@@ -3052,13 +3168,73 @@ title: "LENGUA Y LITERATURA",
       });
     }
 
+    async function startRaceWorld(worldId) {
+      const world = ALL_WORLDS.find(w => w.id === worldId);
+      if (!world) return;
+      if (world.chunk && world.questions.length === 0) {
+        showToast("Cargando pista...");
+        try { await loadBankChunk(world.chunk); } catch (e) { showToast("Error cargando el banco"); return; }
+      }
+      if (!state.zenMode && state.hearts <= 0) {
+        state.hearts = 5;
+        saveState();
+      }
+      const pool = [...world.questions];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      launchSession({
+        id: world.id,
+        title: `🏎️ Carrera · ${world.title}`,
+        badge: "CARRERA TURBO",
+        areaId: world.areaId,
+        questions: pool,
+        index: 0,
+        isBossRush: false,
+        isRaceMode: true
+      });
+    }
+
+    async function startRaceForCurrentArea() {
+      const area = ACADEMIC_AREAS.find(a => a.id === state.activeAreaId) || ACADEMIC_AREAS[0];
+      const targetWorlds = ALL_WORLDS.filter(w => w.areaId === area.id);
+      const chunks = [...new Set(targetWorlds.map(w => w.chunk).filter(Boolean))];
+      if (chunks.length > 0) {
+        showToast("Preparando Carrera Turbo...");
+        await Promise.all(chunks.map(c => loadBankChunk(c).catch(() => {})));
+      }
+      let pool = Array.from(QUESTION_BY_UID.values()).filter(q => q.areaId === area.id);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const selected = pool.slice(0, 20);
+      if (!state.zenMode && state.hearts <= 0) {
+        state.hearts = 5;
+        saveState();
+      }
+      launchSession({
+        id: `race_area_${area.id}`,
+        title: `🏎️ Carrera Turbo · ${area.shortName}`,
+        badge: "CARRERA TURBO",
+        areaId: area.id,
+        questions: selected,
+        index: 0,
+        isBossRush: false,
+        isRaceMode: true
+      });
+    }
+
     function retryCurrentWorld() {
       if (currentSession.id === "boss_global_25") return startBossRush(25, null);
       if (currentSession.id.startsWith("boss_area_")) return startBossRushForCurrentArea();
+      if (currentSession.id.startsWith("race_area_")) return startRaceForCurrentArea();
       if (currentSession.id === "error_review") return startErrorReview();
 
       const world = ALL_WORLDS.find(w => w.id === currentSession.id);
       if (world) {
+        if (currentSession.isRaceMode) return startRaceWorld(world.id);
         launchSession({
           id: world.id,
           title: world.title,
@@ -3080,8 +3256,9 @@ title: "LENGUA Y LITERATURA",
       }
     }
 
-    function launchSession({ id, title, badge, areaId, questions, index, isBossRush }) {
+    function launchSession({ id, title, badge, areaId, questions, index, isBossRush, isRaceMode }) {
       stopBossTimer();
+      stopRaceTimer();
       currentSession = {
         id,
         title,
@@ -3097,9 +3274,31 @@ title: "LENGUA Y LITERATURA",
         eliminatedIndices: [],
         shuffledOptions: [],
         isBossRush: !!isBossRush,
+        isRaceMode: !!isRaceMode,
+        raceRivalPct: 0,
+        raceSpeed: 120,
+        raceMaxSpeed: 120,
+        raceRequeuedUids: {},
+        raceRequeueCount: 0,
+        raceAutoAdvance: false,
+        raceAutoTimer: null,
+        raceInterval: null,
         timerSeconds: isBossRush ? questions.length * 25 : 0,
         timerInterval: null
       };
+
+      const racePanel = document.getElementById("race-track-panel");
+      if (racePanel) {
+        if (currentSession.isRaceMode) {
+          racePanel.classList.remove("hidden");
+          const autoBtn = document.getElementById("btn-race-auto");
+          if (autoBtn) autoBtn.textContent = "Auto-Avance: OFF";
+          updateRaceTrack(false);
+          startRaceTimer();
+        } else {
+          racePanel.classList.add("hidden");
+        }
+      }
 
       const vw = document.getElementById("view-worlds");
       const va = document.getElementById("view-arena");
@@ -3152,6 +3351,65 @@ title: "LENGUA Y LITERATURA",
       }
     }
 
+    function startRaceTimer() {
+      stopRaceTimer();
+      currentSession.raceInterval = setInterval(() => {
+        if (!currentSession || !currentSession.isRaceMode) return;
+        currentSession.raceRivalPct = Math.min(100, currentSession.raceRivalPct + 0.55);
+        updateRaceTrack(false);
+      }, 1000);
+    }
+
+    function stopRaceTimer() {
+      if (currentSession && currentSession.raceInterval) {
+        clearInterval(currentSession.raceInterval);
+        currentSession.raceInterval = null;
+      }
+      if (currentSession && currentSession.raceAutoTimer) {
+        clearTimeout(currentSession.raceAutoTimer);
+        currentSession.raceAutoTimer = null;
+      }
+    }
+
+    function toggleRaceAutoAdvance() {
+      if (!currentSession || !currentSession.isRaceMode) return;
+      currentSession.raceAutoAdvance = !currentSession.raceAutoAdvance;
+      const btn = document.getElementById("btn-race-auto");
+      if (btn) {
+        btn.textContent = currentSession.raceAutoAdvance ? "Auto-Avance: ON ⚡" : "Auto-Avance: OFF";
+        btn.className = currentSession.raceAutoAdvance
+          ? "arcade-btn px-2 py-1 rounded-lg bg-cyan-500/25 text-[11px] font-bold text-cyan-200"
+          : "arcade-btn px-2 py-1 rounded-lg bg-slate-800/60 text-[11px] font-bold text-slate-300 hover:text-cyan-300";
+      }
+    }
+
+    function updateRaceTrack(fireNitro) {
+      if (!currentSession || !currentSession.isRaceMode) return;
+      const total = Math.max(1, currentSession.questions.length);
+      const playerPct = Math.min(92, Math.round(((currentSession.index + (currentSession.answered ? 1 : 0)) / total) * 92));
+      const rivalVisual = Math.min(92, Math.round(currentSession.raceRivalPct * 0.92));
+      const pCar = document.getElementById("race-car-player");
+      const rCar = document.getElementById("race-car-rival");
+      if (pCar) {
+        pCar.style.left = `${playerPct}%`;
+        if (fireNitro) {
+          pCar.classList.add("nitro-active");
+          setTimeout(() => pCar.classList.remove("nitro-active"), 900);
+        }
+      }
+      if (rCar) rCar.style.left = `${rivalVisual}%`;
+      const spEl = document.getElementById("race-speed");
+      if (spEl) spEl.textContent = currentSession.raceSpeed;
+      const rqEl = document.getElementById("race-requeue-count");
+      if (rqEl) rqEl.textContent = currentSession.raceRequeueCount;
+      const pctEl = document.getElementById("race-pct-label");
+      if (pctEl) {
+        const realP = Math.min(100, Math.round(((currentSession.index + (currentSession.answered ? 1 : 0)) / total) * 100));
+        const realR = Math.round(currentSession.raceRivalPct);
+        pctEl.textContent = `Tú ${realP}% · Rival ${realR}%`;
+      }
+    }
+
     function updateBossTimerText() {
       const m = Math.floor(Math.max(0, currentSession.timerSeconds) / 60);
       const s = Math.max(0, currentSession.timerSeconds) % 60;
@@ -3201,6 +3459,7 @@ title: "LENGUA Y LITERATURA",
       document.getElementById("question-prompt").innerHTML = q.q;
       document.getElementById("oracle-hint-box").classList.add("hidden");
       document.getElementById("feedback-bar").classList.add("hidden");
+      if (currentSession.isRaceMode) updateRaceTrack(false);
 
       const letters = ["A)", "B)", "C)", "D)", "E)"];
       const optContainer = document.getElementById("options-container");
@@ -3292,7 +3551,7 @@ title: "LENGUA Y LITERATURA",
       const correctLabel = `${letters[correctIdx]} ${currentSession.shuffledOptions[correctIdx].text}`;
 
       if (isCorrect) {
-        AudioEngine.playSFX("correct");
+        AudioEngine.playSFX(currentSession.isRaceMode ? "nitro" : "correct");
         state.streak++;
         if (state.streak > state.bestStreak) state.bestStreak = state.streak;
         if (state.streak > currentSession.sessionBestStreak) currentSession.sessionBestStreak = state.streak;
@@ -3306,9 +3565,22 @@ title: "LENGUA Y LITERATURA",
         state.mastered[q.uid] = true;
         state.errors = state.errors.filter(id => id !== q.uid);
 
+        if (currentSession.isRaceMode) {
+          currentSession.raceSpeed = Math.min(340, 120 + state.streak * 35);
+          if (currentSession.raceSpeed > currentSession.raceMaxSpeed) currentSession.raceMaxSpeed = currentSession.raceSpeed;
+          updateRaceTrack(true);
+          if (currentSession.raceAutoAdvance) {
+            currentSession.raceAutoTimer = setTimeout(() => {
+              if (currentSession && currentSession.isRaceMode && currentSession.answered) nextQuestion();
+            }, 1150);
+          }
+        }
+
         feedbackBar.className = "fb-ok rounded-2xl p-4 bg-emerald-500/15 text-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop";
         fbIcon.className = "w-9 h-9 rounded-xl bg-emerald-500/25 flex items-center justify-center text-emerald-300 shrink-0"; fbIcon.innerHTML = svgIcon("check", "w-5 h-5");
-        fbTitle.textContent = `¡Correcto! +${gainedXP} XP (Racha ${state.streak} · x${mult.toFixed(1)})`;
+        fbTitle.textContent = currentSession.isRaceMode
+          ? `🏎️ ¡NITRO ${currentSession.raceSpeed} km/h! +${gainedXP} XP (Racha ${state.streak})`
+          : `¡Correcto! +${gainedXP} XP (Racha ${state.streak} · x${mult.toFixed(1)})`;
         fbSub.textContent = `Clave verificada: ${correctLabel}`;
       } else {
         AudioEngine.playSFX("wrong");
@@ -3320,6 +3592,25 @@ title: "LENGUA Y LITERATURA",
 
         if (!state.zenMode) {
           state.hearts = Math.max(0, state.hearts - 1);
+        }
+
+        if (currentSession.isRaceMode) {
+          currentSession.raceSpeed = Math.max(90, currentSession.raceSpeed - 40);
+          if (!currentSession.raceRequeuedUids[q.uid]) {
+            currentSession.raceRequeuedUids[q.uid] = true;
+            const insertAt = Math.min(currentSession.index + 3, currentSession.questions.length);
+            currentSession.questions.splice(insertAt, 0, q);
+            currentSession.raceRequeueCount++;
+            const jumpSelect = document.getElementById("question-jump-select");
+            if (jumpSelect) {
+              jumpSelect.innerHTML = currentSession.questions
+                .map((_, i) => `<option value="${i}">${i + 1} / ${currentSession.questions.length}</option>`)
+                .join("");
+              jumpSelect.value = currentSession.index;
+            }
+            showToast("🔁 ¡Pregunta enviada al Pit-Stop de Repaso!");
+          }
+          updateRaceTrack(false);
         }
 
         feedbackBar.className = "fb-err rounded-2xl p-4 bg-rose-500/15 text-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop";
@@ -3340,6 +3631,10 @@ title: "LENGUA Y LITERATURA",
     }
 
     function nextQuestion() {
+      if (currentSession.raceAutoTimer) {
+        clearTimeout(currentSession.raceAutoTimer);
+        currentSession.raceAutoTimer = null;
+      }
       if (!state.zenMode && state.hearts <= 0) {
         finishSession();
         return;
@@ -3354,6 +3649,7 @@ title: "LENGUA Y LITERATURA",
 
     function finishSession() {
       stopBossTimer();
+      stopRaceTimer();
       document.getElementById("view-arena").classList.add("hidden");
       document.getElementById("view-summary").classList.remove("hidden");
 
@@ -3361,10 +3657,23 @@ title: "LENGUA Y LITERATURA",
       const correct = currentSession.sessionCorrect;
       const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
 
-      document.getElementById("summary-trophy").innerHTML = svgIcon(acc >= 80 ? "trophy" : acc >= 50 ? "award" : "book", "w-10 h-10");
-      document.getElementById("summary-title").textContent =
-        !state.zenMode && state.hearts <= 0 ? "¡Te quedaste sin vidas!" : "¡Entrenamiento Completado!";
-      document.getElementById("summary-subtitle").textContent = currentSession.title;
+      if (currentSession.isRaceMode && (state.zenMode || state.hearts > 0)) {
+        AudioEngine.playSFX("finish");
+        const wonRace = currentSession.raceRivalPct < 100;
+        if (wonRace) {
+          state.xp += 100;
+          currentSession.sessionXP += 100;
+          saveState();
+        }
+        document.getElementById("summary-trophy").innerHTML = svgIcon(wonRace ? "trophy" : "award", "w-10 h-10");
+        document.getElementById("summary-title").textContent = wonRace ? "🏆 ¡Ganaste la Carrera UNTUPRO!" : "🏁 ¡Carrera Completada!";
+        document.getElementById("summary-subtitle").textContent = `${currentSession.title} · Vel. máx ${currentSession.raceMaxSpeed} km/h · Rival ${Math.round(currentSession.raceRivalPct)}%`;
+      } else {
+        document.getElementById("summary-trophy").innerHTML = svgIcon(acc >= 80 ? "trophy" : acc >= 50 ? "award" : "book", "w-10 h-10");
+        document.getElementById("summary-title").textContent =
+          !state.zenMode && state.hearts <= 0 ? "¡Te quedaste sin vidas!" : "¡Entrenamiento Completado!";
+        document.getElementById("summary-subtitle").textContent = currentSession.title;
+      }
       document.getElementById("summary-score").textContent = `${correct}/${total}`;
       document.getElementById("summary-accuracy").textContent = `${acc}%`;
       document.getElementById("summary-streak").innerHTML = `<span class="inline-flex items-center gap-1">${currentSession.sessionBestStreak}${svgIcon("flame", "w-4 h-4 text-orange-400")}</span>`;
