@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRIVIA QUEST · Academia Arcade v2.3.5</title>
+  <title>TRIVIA QUEST · Academia Arcade v2.3.6</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -334,7 +334,7 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-cyan-300 transition">TRIVIA QUEST</span>
               <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300">Academia Arcade</span>
-              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.3.5</span>
+              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.3.6</span>
             </div>
             <p class="text-[11px] text-slate-400 hidden sm:block">4 Áreas Académicas · Banco Preuniversitario</p>
           </div>
@@ -758,7 +758,7 @@
 
   <script>
 
-    const APP_VERSION = "2.3.5";
+    const APP_VERSION = "2.3.6";
 
     const VECTOR_ICONS = {
       book: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
@@ -3173,14 +3173,20 @@ title: "LENGUA Y LITERATURA",
       currentSession.answered = false;
       currentSession.eliminatedIndices = [];
 
-      // Barajar opciones manteniendo la clave exacta y limpiando prefijos duplicados "a) ", "b) ", etc.
-      const mappedOpts = q.o.map((rawOpt, originalIdx) => ({
-        text: rawOpt.replace(/^[a-eA-E]\)\s*/, ""),
-        isCorrect: originalIdx === q.a
-      }));
-      for (let i = mappedOpts.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [mappedOpts[i], mappedOpts[j]] = [mappedOpts[j], mappedOpts[i]];
+      // Si las opciones son solo letras de imagen ("a)", "b)", ...), NO barajar ni dejar texto vacío
+      const isLetterOnlyOpts = q.o.every(raw => /^[a-eA-E]\)\s*$/.test(String(raw).trim()));
+      const mappedOpts = q.o.map((rawOpt, originalIdx) => {
+        const cleaned = String(rawOpt).replace(/^[a-eA-E]\)\s*/, "").trim();
+        return {
+          text: isLetterOnlyOpts ? `Alternativa ${["A", "B", "C", "D", "E"][originalIdx] || (originalIdx + 1)}` : cleaned,
+          isCorrect: originalIdx === q.a
+        };
+      });
+      if (!isLetterOnlyOpts) {
+        for (let i = mappedOpts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [mappedOpts[i], mappedOpts[j]] = [mappedOpts[j], mappedOpts[i]];
+        }
       }
       currentSession.shuffledOptions = mappedOpts;
 
