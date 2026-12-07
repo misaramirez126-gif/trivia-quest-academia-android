@@ -41,18 +41,18 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.3.5.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.3.6.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: trivia-quest-academia-apk
-          path: dist/trivia-quest-academia-v2.3.5.apk
+          path: dist/trivia-quest-academia-v2.3.6.apk
 
       - name: Publish APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.3.5
-          name: "v2.3.5 · Android APK (Procedimientos + Series Verbales)"
-          body: "APK v2.3.5 con procedimientos paso a paso en todas las preguntas, 152 ejercicios nuevos de Series Verbales en RV y firma persistente OTA."
-          files: dist/trivia-quest-academia-v2.3.5.apk
+          tag_name: v2.3.6
+          name: "v2.3.6 · Android APK (Fix claves/opciones de imagen)"
+          body: "APK v2.3.6: corrige el barajado de opciones tipo a)-e) en preguntas con alternativas en imagen (Matemática, RM, Física, Química y RV)."
+          files: dist/trivia-quest-academia-v2.3.6.apk
