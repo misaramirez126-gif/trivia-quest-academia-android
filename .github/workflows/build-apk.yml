@@ -41,18 +41,18 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.3.7.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.4.0.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: trivia-quest-academia-apk
-          path: dist/trivia-quest-academia-v2.3.7.apk
+          path: dist/trivia-quest-academia-v2.4.0.apk
 
       - name: Publish APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.3.7
-          name: "v2.3.7 · Android APK (Matemática opciones reales)"
-          body: "APK v2.3.7: recorta las alternativas de las imágenes de Matemática Preuniversitaria (CAEPU 1–9) y las muestra como opciones reales barajables en la app."
-          files: dist/trivia-quest-academia-v2.3.7.apk
+          tag_name: v2.4.0
+          name: "v2.4.0 · UNTUPRO Android APK (Modo Carrera Turbo)"
+          body: "UNTUPRO v2.4.0: nuevo nombre oficial UNTUPRO + Modo Carrera Turbo (juego de carritos con nitro y repetición espaciada inteligente en todos los bancos)."
+          files: dist/trivia-quest-academia-v2.4.0.apk
