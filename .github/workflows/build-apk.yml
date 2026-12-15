@@ -41,18 +41,18 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.5.1.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.5.2.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: trivia-quest-academia-apk
-          path: dist/trivia-quest-academia-v2.5.1.apk
+          path: dist/trivia-quest-academia-v2.5.2.apk
 
       - name: Publish APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.5.1
-          name: "v2.5.1 · UNTUPRO Carrera (Pregunta visible en carriles)"
-          body: "UNTUPRO v2.5.1: muestra la pregunta visible también junto a los 5 carriles en el Modo Carrera."
-          files: dist/trivia-quest-academia-v2.5.1.apk
+          tag_name: v2.5.2
+          name: "v2.5.2 · UNTUPRO Android + Windows"
+          body: "UNTUPRO v2.5.2: mejor espacio para imágenes grandes y zoom al tocar cualquier figura."
+          files: dist/trivia-quest-academia-v2.5.2.apk
