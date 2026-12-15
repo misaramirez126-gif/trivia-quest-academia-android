@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UNTUPRO · Academia Preuniversitaria v2.5.1</title>
+  <title>UNTUPRO · Academia Preuniversitaria v2.5.2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -204,6 +204,21 @@
       font-weight: 800;
     }
 
+    .prompt-text img {
+      display: block;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      max-height: 58vh;
+      object-fit: contain;
+      border-radius: 14px;
+      margin: 10px auto;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+      cursor: zoom-in;
+    }
+
     .blank-slot {
       display: inline-flex;
       align-items: center;
@@ -369,7 +384,7 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-cyan-300 transition">UNTUPRO</span>
               <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300">Academia PreU</span>
-              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.5.1</span>
+              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.5.2</span>
             </div>
             <p class="text-[11px] text-slate-400 hidden sm:block">4 Áreas Académicas · Banco Preuniversitario</p>
           </div>
@@ -753,17 +768,17 @@
 
       <!-- FASE 2: LOS 5 CAMINOS CON LA PREGUNTA ARRIBA -->
       <div id="rg-phase-roads" class="hidden space-y-2.5 animate-pop">
-        <div class="glass-panel rounded-2xl p-3 sm:p-3.5 space-y-1.5">
+        <div class="glass-panel rounded-2xl p-3 sm:p-4 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="mono text-[10px] font-bold text-cyan-300 uppercase tracking-wider">Pregunta</span>
             <button onclick="backToRaceQuestionPhase()" class="arcade-btn px-2.5 py-1 rounded-lg bg-slate-800/70 hover:bg-slate-700/80 text-cyan-300 text-[11px] font-bold">
               🔍 Ver más grande
             </button>
           </div>
-          <div id="rg-roads-question" class="prompt-text text-xs sm:text-sm font-semibold text-slate-100 max-h-36 overflow-y-auto pr-1"></div>
+          <div id="rg-roads-question" class="prompt-text text-xs sm:text-sm font-semibold text-slate-100 max-h-[42vh] sm:max-h-[46vh] overflow-y-auto pr-1"></div>
         </div>
 
-        <div id="rg-stage" class="relative w-full h-[380px] sm:h-[430px] rounded-3xl overflow-hidden shadow-2xl select-none bg-slate-950">
+        <div id="rg-stage" class="relative w-full min-h-[290px] h-[44vh] max-h-[430px] rounded-3xl overflow-hidden shadow-2xl select-none bg-slate-950">
           <canvas id="rg-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
           <!-- 5 Alternativas fijas ARRIBA de los 5 caminos -->
@@ -892,7 +907,7 @@
 
   <script>
 
-    const APP_VERSION = "2.5.1";
+    const APP_VERSION = "2.5.2";
 
     const VECTOR_ICONS = {
       book: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
@@ -4341,7 +4356,22 @@ title: "LENGUA Y LITERATURA",
       setTimeout(checkForWebUpdates, 1500);
       setInterval(checkForWebUpdates, 300000);
 
-      // Controles táctiles (swipe) y teclado para Autopista UNTUPRO
+      // Controles táctiles (swipe), zoom de imagen y teclado para Autopista UNTUPRO
+      document.addEventListener("click", e => {
+        const img = e.target && e.target.closest ? e.target.closest(".prompt-text img") : null;
+        if (!img) return;
+        let modal = document.getElementById("img-zoom-modal");
+        if (!modal) {
+          modal = document.createElement("div");
+          modal.id = "img-zoom-modal";
+          modal.className = "fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out";
+          modal.innerHTML = `<img id="img-zoom-target" class="max-w-full max-h-[90vh] rounded-2xl bg-white p-2 shadow-2xl object-contain" alt="Vista ampliada" />`;
+          modal.onclick = () => modal.classList.add("hidden");
+          document.body.appendChild(modal);
+        }
+        document.getElementById("img-zoom-target").src = img.src;
+        modal.classList.remove("hidden");
+      });
       const rgStage = document.getElementById("rg-stage");
       if (rgStage) {
         let touchStartX = null;
