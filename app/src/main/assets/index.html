@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UNTUPRO · Academia Preuniversitaria v2.4.0</title>
+  <title>UNTUPRO · Academia Preuniversitaria v2.5.0</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -369,7 +369,7 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-cyan-300 transition">UNTUPRO</span>
               <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300">Academia PreU</span>
-              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.4.0</span>
+              <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">v2.5.0</span>
             </div>
             <p class="text-[11px] text-slate-400 hidden sm:block">4 Áreas Académicas · Banco Preuniversitario</p>
           </div>
@@ -626,53 +626,6 @@
         <div id="arena-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
       </div>
 
-      <!-- PISTA DE CARRERA TURBO (SOLO EN MODO CARRERA) -->
-      <div id="race-track-panel" class="hidden glass-panel rounded-2xl p-3 sm:p-4 space-y-2.5 animate-pop">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-extrabold uppercase tracking-wider text-[10px]">Carrera Turbo</span>
-            <span class="mono font-bold text-cyan-300">⚡ <span id="race-speed">120</span> km/h</span>
-            <span class="mono font-bold text-amber-300" title="Preguntas falladas que volverán a salir para fijarlas">🔁 Repaso: <span id="race-requeue-count">0</span></span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="mono text-[11px] text-slate-300" id="race-pct-label">Tú 0% · Rival 0%</span>
-            <button id="btn-race-auto" onclick="toggleRaceAutoAdvance()" class="arcade-btn px-2 py-1 rounded-lg bg-slate-800/60 text-[11px] font-bold text-slate-300 hover:text-cyan-300">
-              Auto-Avance: OFF
-            </button>
-          </div>
-        </div>
-        <div class="race-asphalt rounded-xl px-3 py-2.5 space-y-2">
-          <!-- Meta a la derecha -->
-          <div class="absolute right-2.5 top-0 bottom-0 w-2 opacity-80" style="background-image: repeating-conic-gradient(#ffffff 0% 25%, #0f172a 0% 50%); background-size: 8px 8px;"></div>
-          <!-- Carril Jugador -->
-          <div class="relative h-6 flex items-center pr-8">
-            <div id="race-car-player" class="race-car-mover absolute top-0 flex items-center" style="left: 0%">
-              <span class="nitro-flame w-4 h-2.5 rounded-l-full bg-gradient-to-r from-amber-400 via-orange-500 to-cyan-300 mr-0.5"></span>
-              <svg class="w-9 h-6 drop-shadow-[0_0_8px_rgba(34,211,238,0.65)]" viewBox="0 0 48 28" fill="none">
-                <rect x="6" y="9" width="34" height="12" rx="5" fill="#06b6d4"/>
-                <path d="M14 9L20 3H31L36 9H14Z" fill="#67e8f9"/>
-                <rect x="37" y="12" width="4" height="5" rx="1.5" fill="#fef08a"/>
-                <circle cx="14" cy="21" r="4.2" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
-                <circle cx="33" cy="21" r="4.2" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
-              </svg>
-            </div>
-          </div>
-          <div class="race-lane-divider"></div>
-          <!-- Carril Rival IA -->
-          <div class="relative h-6 flex items-center pr-8">
-            <div id="race-car-rival" class="race-car-mover absolute top-0 flex items-center" style="left: 0%">
-              <svg class="w-9 h-6 drop-shadow-[0_0_6px_rgba(244,63,94,0.5)]" viewBox="0 0 48 28" fill="none">
-                <rect x="6" y="9" width="34" height="12" rx="5" fill="#f43f5e"/>
-                <path d="M14 9L20 3H31L36 9H14Z" fill="#fda4af"/>
-                <rect x="37" y="12" width="4" height="5" rx="1.5" fill="#fde047"/>
-                <circle cx="14" cy="21" r="4.2" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
-                <circle cx="33" cy="21" r="4.2" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- TARJETA PRINCIPAL DE LA PREGUNTA (SIN BORDES) -->
       <div id="question-card" class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
@@ -752,6 +705,91 @@
 
       <div class="text-center text-[11px] text-slate-400">
         Atajos: <span class="mono font-bold">[A-E]</span> o <span class="mono font-bold">[1-5]</span> para responder · <span class="mono font-bold">[Enter / Espacio]</span> para avanzar
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2B: JUEGO DE CARRITOS (AUTOPISTA 5 CARRILES) ==================== -->
+    <section id="view-race-game" class="hidden max-w-4xl mx-auto space-y-3">
+      <!-- HUD del Juego -->
+      <div class="glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button onclick="showWorldMap()" class="arcade-btn px-3 py-1.5 rounded-xl bg-slate-800/50 hover:bg-slate-700/60 text-slate-200 text-xs font-bold flex items-center gap-1">
+            ← Salir
+          </button>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Autopista UNTUPRO</span>
+              <span id="rg-progress-badge" class="mono text-[11px] font-bold text-cyan-300">1/20</span>
+            </div>
+            <h2 id="rg-title" class="font-display font-extrabold text-xs sm:text-sm text-white truncate max-w-[180px] sm:max-w-xs">Carrera</h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs">
+          <span class="mono font-bold px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300">⚡ <span id="rg-speed">120</span> km/h</span>
+          <span class="mono font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300">🔥 <span id="rg-streak">0</span></span>
+          <span class="mono font-bold px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300" title="Preguntas falladas en Pit-Stop">🔁 <span id="rg-requeue">0</span></span>
+          <button id="btn-rg-pause" onclick="toggleRacePause()" class="arcade-btn px-2.5 py-1 rounded-lg bg-slate-800/60 text-slate-200 font-bold hover:text-cyan-300">
+            ⏸️ Pausa
+          </button>
+        </div>
+      </div>
+
+      <!-- FASE 1: PREGUNTA EN GRANDE -->
+      <div id="rg-phase-question" class="glass-panel rounded-3xl p-5 sm:p-8 space-y-5 animate-pop">
+        <div class="flex items-center justify-between gap-2">
+          <span id="rg-q-tag" class="mono text-[11px] font-bold text-cyan-300 uppercase tracking-wider px-2.5 py-1 rounded-lg bg-cyan-500/15">Pregunta</span>
+          <span class="text-xs text-slate-400 font-semibold">Lee la pregunta y avanza a los 5 caminos</span>
+        </div>
+        <div id="rg-question-prompt" class="prompt-text scalable-prompt text-base sm:text-lg font-semibold text-slate-100 leading-relaxed">
+          Cargando pista...
+        </div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="enterRaceRoadsPhase()" class="arcade-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg hover:brightness-110">
+            🏎️ ¡Elegir Camino (5 Carriles) →
+          </button>
+        </div>
+      </div>
+
+      <!-- FASE 2: LOS 5 CAMINOS CON SUS ALTERNATIVAS ARRIBA -->
+      <div id="rg-phase-roads" class="hidden space-y-3 animate-pop">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <button onclick="backToRaceQuestionPhase()" class="arcade-btn px-3 py-1.5 rounded-xl bg-slate-800/70 hover:bg-slate-700/80 text-cyan-300 text-xs font-bold flex items-center gap-1.5">
+            👁️ Ver Pregunta en Grande
+          </button>
+          <span class="text-[11px] text-slate-400 font-semibold">Toca un camino arriba o maneja con ◀ ▶</span>
+        </div>
+
+        <div id="rg-stage" class="relative w-full h-[380px] sm:h-[430px] rounded-3xl overflow-hidden shadow-2xl select-none bg-slate-950">
+          <canvas id="rg-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+          <!-- 5 Alternativas fijas ARRIBA de los 5 caminos -->
+          <div id="rg-gates-row" class="absolute top-2.5 left-0 right-0 grid grid-cols-5 gap-1 sm:gap-2 px-1.5 sm:px-3 pointer-events-auto z-10"></div>
+
+          <!-- Overlay de Pausa / Impacto / Procedimiento -->
+          <div id="rg-overlay" class="hidden absolute inset-0 z-20 bg-slate-950/88 backdrop-blur-md p-4 sm:p-6 flex flex-col justify-center items-center text-center overflow-y-auto">
+            <div id="rg-overlay-card" class="max-w-lg w-full space-y-3 animate-pop">
+              <div id="rg-ov-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold"></div>
+              <h3 id="rg-ov-title" class="font-display text-lg sm:text-xl font-extrabold text-white"></h3>
+              <p id="rg-ov-sub" class="text-xs sm:text-sm text-slate-200 font-semibold"></p>
+              <div id="rg-ov-proc" class="hidden text-left rounded-2xl bg-slate-900/80 p-3 text-xs sm:text-sm text-slate-200 leading-relaxed max-h-44 overflow-y-auto"></div>
+              <div id="rg-ov-actions" class="pt-1 flex items-center justify-center gap-2.5 flex-wrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controles táctiles para móvil -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="steerRace(-1)" class="arcade-btn glass-panel rounded-2xl py-3 font-extrabold text-sm text-slate-200 hover:text-cyan-300 active:scale-95">
+            ◀ Izquierda
+          </button>
+          <button onclick="triggerRaceTurbo()" class="arcade-btn rounded-2xl py-3 font-extrabold text-sm bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 active:scale-95 shadow-lg">
+            ⚡ ¡IR POR ESTE!
+          </button>
+          <button onclick="steerRace(1)" class="arcade-btn glass-panel rounded-2xl py-3 font-extrabold text-sm text-slate-200 hover:text-cyan-300 active:scale-95">
+            Derecha ▶
+          </button>
+        </div>
       </div>
     </section>
 
@@ -851,7 +889,7 @@
 
   <script>
 
-    const APP_VERSION = "2.4.0";
+    const APP_VERSION = "2.5.0";
 
     const VECTOR_ICONS = {
       book: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
@@ -3018,14 +3056,18 @@ title: "LENGUA Y LITERATURA",
 
     function showWorldMap() {
       stopBossTimer();
+      stopRaceGame();
       const vw = document.getElementById("view-worlds");
       const va = document.getElementById("view-arena");
+      const vr = document.getElementById("view-race-game");
       const vs = document.getElementById("view-summary");
-      const activeOut = !va.classList.contains("hidden") ? va : (!vs.classList.contains("hidden") ? vs : null);
+      const activeOut = !va.classList.contains("hidden") ? va : (vr && !vr.classList.contains("hidden") ? vr : (!vs.classList.contains("hidden") ? vs : null));
       const revealMap = () => {
         va.classList.add("hidden");
+        if (vr) vr.classList.add("hidden");
         vs.classList.add("hidden");
         va.classList.remove("bank-close", "bank-open");
+        if (vr) vr.classList.remove("bank-close", "bank-open");
         vs.classList.remove("bank-close", "bank-open");
         vw.classList.remove("hidden", "bank-close");
         vw.classList.add("bank-open");
@@ -3184,15 +3226,11 @@ title: "LENGUA Y LITERATURA",
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      launchSession({
+      startRaceGame({
         id: world.id,
         title: `🏎️ Carrera · ${world.title}`,
-        badge: "CARRERA TURBO",
         areaId: world.areaId,
-        questions: pool,
-        index: 0,
-        isBossRush: false,
-        isRaceMode: true
+        questions: pool
       });
     }
 
@@ -3201,7 +3239,7 @@ title: "LENGUA Y LITERATURA",
       const targetWorlds = ALL_WORLDS.filter(w => w.areaId === area.id);
       const chunks = [...new Set(targetWorlds.map(w => w.chunk).filter(Boolean))];
       if (chunks.length > 0) {
-        showToast("Preparando Carrera Turbo...");
+        showToast("Preparando Autopista UNTUPRO...");
         await Promise.all(chunks.map(c => loadBankChunk(c).catch(() => {})));
       }
       let pool = Array.from(QUESTION_BY_UID.values()).filter(q => q.areaId === area.id);
@@ -3214,15 +3252,11 @@ title: "LENGUA Y LITERATURA",
         state.hearts = 5;
         saveState();
       }
-      launchSession({
+      startRaceGame({
         id: `race_area_${area.id}`,
-        title: `🏎️ Carrera Turbo · ${area.shortName}`,
-        badge: "CARRERA TURBO",
+        title: `🏎️ Carrera · ${area.shortName}`,
         areaId: area.id,
-        questions: selected,
-        index: 0,
-        isBossRush: false,
-        isRaceMode: true
+        questions: selected
       });
     }
 
@@ -3256,9 +3290,9 @@ title: "LENGUA Y LITERATURA",
       }
     }
 
-    function launchSession({ id, title, badge, areaId, questions, index, isBossRush, isRaceMode }) {
+    function launchSession({ id, title, badge, areaId, questions, index, isBossRush }) {
       stopBossTimer();
-      stopRaceTimer();
+      stopRaceGame();
       currentSession = {
         id,
         title,
@@ -3274,36 +3308,17 @@ title: "LENGUA Y LITERATURA",
         eliminatedIndices: [],
         shuffledOptions: [],
         isBossRush: !!isBossRush,
-        isRaceMode: !!isRaceMode,
-        raceRivalPct: 0,
-        raceSpeed: 120,
-        raceMaxSpeed: 120,
-        raceRequeuedUids: {},
-        raceRequeueCount: 0,
-        raceAutoAdvance: false,
-        raceAutoTimer: null,
-        raceInterval: null,
+        isRaceMode: false,
         timerSeconds: isBossRush ? questions.length * 25 : 0,
         timerInterval: null
       };
 
-      const racePanel = document.getElementById("race-track-panel");
-      if (racePanel) {
-        if (currentSession.isRaceMode) {
-          racePanel.classList.remove("hidden");
-          const autoBtn = document.getElementById("btn-race-auto");
-          if (autoBtn) autoBtn.textContent = "Auto-Avance: OFF";
-          updateRaceTrack(false);
-          startRaceTimer();
-        } else {
-          racePanel.classList.add("hidden");
-        }
-      }
-
       const vw = document.getElementById("view-worlds");
       const va = document.getElementById("view-arena");
+      const vr = document.getElementById("view-race-game");
       const vs = document.getElementById("view-summary");
       vw.classList.add("hidden");
+      if (vr) vr.classList.add("hidden");
       vs.classList.add("hidden");
       va.classList.remove("hidden", "bank-close", "bank-open");
       void va.offsetWidth;
@@ -3351,63 +3366,499 @@ title: "LENGUA Y LITERATURA",
       }
     }
 
-    function startRaceTimer() {
-      stopRaceTimer();
-      currentSession.raceInterval = setInterval(() => {
-        if (!currentSession || !currentSession.isRaceMode) return;
-        currentSession.raceRivalPct = Math.min(100, currentSession.raceRivalPct + 0.55);
-        updateRaceTrack(false);
-      }, 1000);
+    /* ============================================================================
+       6B. JUEGO DE CARRITOS EN AUTOPISTA DE 5 CARRILES (UNTUPRO)
+    ============================================================================ */
+    let rgState = {
+      active: false,
+      paused: false,
+      impacted: false,
+      turboDash: false,
+      lane: 2,
+      carXNorm: 0.5,
+      gateY: 16,
+      roadOffset: 0,
+      speed: 120,
+      maxSpeed: 120,
+      particles: [],
+      skids: [],
+      rafId: null,
+      lastTs: 0,
+      autoNextTimer: null,
+      requeuedUids: {},
+      requeueCount: 0,
+      shuffledOpts: []
+    };
+
+    function startRaceGame({ id, title, areaId, questions }) {
+      stopBossTimer();
+      stopRaceGame();
+      currentSession = {
+        id,
+        title,
+        badge: "CARRERA",
+        areaId: areaId || state.activeAreaId,
+        questions,
+        index: 0,
+        answered: false,
+        sessionCorrect: 0,
+        sessionBestStreak: 0,
+        sessionXP: 0,
+        shieldActive: false,
+        eliminatedIndices: [],
+        shuffledOptions: [],
+        isBossRush: false,
+        isRaceMode: true,
+        timerSeconds: 0,
+        timerInterval: null
+      };
+      rgState = {
+        active: true,
+        paused: false,
+        impacted: false,
+        turboDash: false,
+        lane: 2,
+        carXNorm: 0.5,
+        gateY: 16,
+        roadOffset: 0,
+        speed: 120,
+        maxSpeed: 120,
+        particles: [],
+        skids: [],
+        rafId: null,
+        lastTs: 0,
+        autoNextTimer: null,
+        requeuedUids: {},
+        requeueCount: 0,
+        shuffledOpts: []
+      };
+
+      const vw = document.getElementById("view-worlds");
+      const va = document.getElementById("view-arena");
+      const vs = document.getElementById("view-summary");
+      const vr = document.getElementById("view-race-game");
+      vw.classList.add("hidden");
+      va.classList.add("hidden");
+      vs.classList.add("hidden");
+      vr.classList.remove("hidden", "bank-close", "bank-open");
+      void vr.offsetWidth;
+      vr.classList.add("bank-open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.getElementById("rg-title").textContent = title;
+      renderRaceQuestion();
+      rgState.lastTs = performance.now();
+      rgState.rafId = requestAnimationFrame(raceGameLoop);
     }
 
-    function stopRaceTimer() {
-      if (currentSession && currentSession.raceInterval) {
-        clearInterval(currentSession.raceInterval);
-        currentSession.raceInterval = null;
+    function stopRaceGame() {
+      rgState.active = false;
+      if (rgState.rafId) {
+        cancelAnimationFrame(rgState.rafId);
+        rgState.rafId = null;
       }
-      if (currentSession && currentSession.raceAutoTimer) {
-        clearTimeout(currentSession.raceAutoTimer);
-        currentSession.raceAutoTimer = null;
-      }
-    }
-
-    function toggleRaceAutoAdvance() {
-      if (!currentSession || !currentSession.isRaceMode) return;
-      currentSession.raceAutoAdvance = !currentSession.raceAutoAdvance;
-      const btn = document.getElementById("btn-race-auto");
-      if (btn) {
-        btn.textContent = currentSession.raceAutoAdvance ? "Auto-Avance: ON ⚡" : "Auto-Avance: OFF";
-        btn.className = currentSession.raceAutoAdvance
-          ? "arcade-btn px-2 py-1 rounded-lg bg-cyan-500/25 text-[11px] font-bold text-cyan-200"
-          : "arcade-btn px-2 py-1 rounded-lg bg-slate-800/60 text-[11px] font-bold text-slate-300 hover:text-cyan-300";
+      if (rgState.autoNextTimer) {
+        clearTimeout(rgState.autoNextTimer);
+        rgState.autoNextTimer = null;
       }
     }
 
-    function updateRaceTrack(fireNitro) {
-      if (!currentSession || !currentSession.isRaceMode) return;
-      const total = Math.max(1, currentSession.questions.length);
-      const playerPct = Math.min(92, Math.round(((currentSession.index + (currentSession.answered ? 1 : 0)) / total) * 92));
-      const rivalVisual = Math.min(92, Math.round(currentSession.raceRivalPct * 0.92));
-      const pCar = document.getElementById("race-car-player");
-      const rCar = document.getElementById("race-car-rival");
-      if (pCar) {
-        pCar.style.left = `${playerPct}%`;
-        if (fireNitro) {
-          pCar.classList.add("nitro-active");
-          setTimeout(() => pCar.classList.remove("nitro-active"), 900);
+    function renderRaceQuestion() {
+      const q = currentSession.questions[currentSession.index];
+      if (!q) return finishRaceGame();
+
+      rgState.impacted = false;
+      rgState.turboDash = false;
+      rgState.paused = false;
+      rgState.phase = "question";
+      rgState.carYOffset = 0;
+      document.getElementById("rg-overlay").classList.add("hidden");
+      document.getElementById("btn-rg-pause").textContent = "⏸️ Pausa";
+      document.getElementById("rg-phase-question").classList.remove("hidden");
+      document.getElementById("rg-phase-roads").classList.add("hidden");
+
+      document.getElementById("rg-progress-badge").textContent = `${currentSession.index + 1}/${currentSession.questions.length}`;
+      document.getElementById("rg-speed").textContent = rgState.speed;
+      document.getElementById("rg-streak").textContent = state.streak;
+      document.getElementById("rg-requeue").textContent = rgState.requeueCount;
+      document.getElementById("rg-q-tag").textContent = q.tag || "UNTUPRO";
+      document.getElementById("rg-question-prompt").innerHTML = q.q;
+
+      const isLetterOnlyOpts = q.o.every(raw => /^[a-eA-E]\)\s*$/.test(String(raw).trim()));
+      const mappedOpts = q.o.map((rawOpt, originalIdx) => {
+        const cleaned = String(rawOpt).replace(/^[a-eA-E]\)\s*/, "").trim();
+        return {
+          text: isLetterOnlyOpts ? `Opción ${["A", "B", "C", "D", "E"][originalIdx] || (originalIdx + 1)}` : cleaned,
+          isCorrect: originalIdx === q.a
+        };
+      });
+      if (!isLetterOnlyOpts) {
+        for (let i = mappedOpts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [mappedOpts[i], mappedOpts[j]] = [mappedOpts[j], mappedOpts[i]];
         }
       }
-      if (rCar) rCar.style.left = `${rivalVisual}%`;
-      const spEl = document.getElementById("race-speed");
-      if (spEl) spEl.textContent = currentSession.raceSpeed;
-      const rqEl = document.getElementById("race-requeue-count");
-      if (rqEl) rqEl.textContent = currentSession.raceRequeueCount;
-      const pctEl = document.getElementById("race-pct-label");
-      if (pctEl) {
-        const realP = Math.min(100, Math.round(((currentSession.index + (currentSession.answered ? 1 : 0)) / total) * 100));
-        const realR = Math.round(currentSession.raceRivalPct);
-        pctEl.textContent = `Tú ${realP}% · Rival ${realR}%`;
+      rgState.shuffledOpts = mappedOpts;
+
+      const letters = ["A", "B", "C", "D", "E"];
+      const gatesRow = document.getElementById("rg-gates-row");
+      gatesRow.innerHTML = mappedOpts.map((opt, idx) => `
+        <button onclick="pickRaceLane(${idx})" class="arcade-btn rounded-xl bg-slate-900/95 hover:bg-cyan-500/25 text-slate-100 p-1.5 sm:p-2.5 text-center shadow-lg flex flex-col items-center justify-center min-h-[74px] sm:min-h-[86px] transition ${rgState.lane === idx ? 'ring-2 ring-cyan-400 bg-cyan-500/20' : ''}" id="rg-gate-${idx}">
+          <span class="mono text-[10px] font-black px-1.5 py-0.5 rounded bg-cyan-500/25 text-cyan-300 mb-1">${letters[idx]}</span>
+          <span class="text-[10px] sm:text-xs font-bold leading-tight break-words">${opt.text}</span>
+        </button>
+      `).join("");
+    }
+
+    function enterRaceRoadsPhase() {
+      if (!rgState.active || rgState.impacted) return;
+      rgState.phase = "roads";
+      rgState.carYOffset = 0;
+      rgState.turboDash = false;
+      document.getElementById("rg-phase-question").classList.add("hidden");
+      document.getElementById("rg-phase-roads").classList.remove("hidden");
+      highlightRaceLaneBtn();
+    }
+
+    function backToRaceQuestionPhase() {
+      if (!rgState.active || rgState.impacted || rgState.turboDash) return;
+      rgState.phase = "question";
+      document.getElementById("rg-phase-roads").classList.add("hidden");
+      document.getElementById("rg-phase-question").classList.remove("hidden");
+    }
+
+    function steerRace(delta) {
+      if (!rgState.active || rgState.impacted) return;
+      const nextLane = Math.max(0, Math.min(4, rgState.lane + delta));
+      if (nextLane !== rgState.lane) {
+        rgState.lane = nextLane;
+        highlightRaceLaneBtn();
       }
+    }
+
+    function pickRaceLane(idx) {
+      if (!rgState.active || rgState.impacted) return;
+      rgState.lane = Math.max(0, Math.min(4, idx));
+      highlightRaceLaneBtn();
+      triggerRaceTurbo();
+    }
+
+    function highlightRaceLaneBtn() {
+      for (let i = 0; i < 5; i++) {
+        const b = document.getElementById(`rg-gate-${i}`);
+        if (!b) continue;
+        if (i === rgState.lane) {
+          b.classList.add("ring-2", "ring-cyan-400", "bg-cyan-500/20");
+        } else {
+          b.classList.remove("ring-2", "ring-cyan-400", "bg-cyan-500/20");
+        }
+      }
+    }
+
+    function triggerRaceTurbo() {
+      if (!rgState.active || rgState.impacted) return;
+      if (rgState.paused) {
+        rgState.paused = false;
+        document.getElementById("rg-overlay").classList.add("hidden");
+        document.getElementById("btn-rg-pause").textContent = "⏸️ Pausa";
+      }
+      rgState.turboDash = true;
+      AudioEngine.playSFX("nitro");
+    }
+
+    function toggleRacePause() {
+      if (!rgState.active || rgState.impacted) return;
+      rgState.paused = !rgState.paused;
+      const ov = document.getElementById("rg-overlay");
+      const btn = document.getElementById("btn-rg-pause");
+      if (rgState.paused) {
+        btn.textContent = "▶ Reanudar";
+        document.getElementById("rg-ov-badge").className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/20 text-cyan-300";
+        document.getElementById("rg-ov-badge").textContent = "⏸️ PAUSA";
+        document.getElementById("rg-ov-title").textContent = "Carrera en Pausa";
+        document.getElementById("rg-ov-sub").textContent = "Tómate tu tiempo para leer o resolver. Luego toca un carril o pulsa Reanudar.";
+        document.getElementById("rg-ov-proc").classList.add("hidden");
+        document.getElementById("rg-ov-actions").innerHTML = `<button onclick="toggleRacePause()" class="arcade-btn px-5 py-2.5 rounded-xl bg-cyan-500/25 text-cyan-200 font-extrabold text-sm">▶ Reanudar Carrera</button>`;
+        ov.classList.remove("hidden");
+      } else {
+        btn.textContent = "⏸️ Pausa";
+        ov.classList.add("hidden");
+      }
+    }
+
+    function raceGameLoop(ts) {
+      if (!rgState.active) return;
+      const dt = Math.min(0.05, (ts - (rgState.lastTs || ts)) / 1000);
+      rgState.lastTs = ts;
+
+      const stage = document.getElementById("rg-stage");
+      const canvas = document.getElementById("rg-canvas");
+      if (stage && canvas) {
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        const targetX = (rgState.lane + 0.5) / 5;
+        rgState.carXNorm += (targetX - rgState.carXNorm) * Math.min(1, dt * 14);
+
+        if (!rgState.paused && !rgState.impacted && rgState.phase === "roads") {
+          const roadPxPerSec = rgState.turboDash ? 950 : (140 + rgState.speed * 0.9);
+          rgState.roadOffset = (rgState.roadOffset + roadPxPerSec * dt) % 48;
+
+          if (rgState.turboDash) {
+            rgState.carYOffset = (rgState.carYOffset || 0) + 680 * dt;
+          }
+
+          if (rgState.turboDash || rgState.speed >= 155) {
+            rgState.particles.push({
+              x: rgState.carXNorm * w + (Math.random() - 0.5) * 10,
+              y: h - 22 - (rgState.carYOffset || 0),
+              vy: 140 + Math.random() * 80,
+              life: 0.35,
+              color: rgState.turboDash ? "#38bdf8" : "#f59e0b"
+            });
+          }
+
+          if ((h - 54 - (rgState.carYOffset || 0)) <= 102) {
+            resolveRaceImpact();
+          }
+        }
+
+        // Update particles
+        rgState.particles = rgState.particles.filter(p => {
+          p.y += p.vy * dt;
+          p.life -= dt;
+          return p.life > 0;
+        });
+
+        drawRaceCanvas(canvas.getContext("2d"), w, h);
+      }
+
+      rgState.rafId = requestAnimationFrame(raceGameLoop);
+    }
+
+    function drawRaceCanvas(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+      // Asphalt
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "#090d16");
+      grad.addColorStop(1, "#020617");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Roadside shoulders
+      ctx.fillStyle = "rgba(6, 182, 212, 0.16)";
+      ctx.fillRect(0, 0, 6, h);
+      ctx.fillRect(w - 6, 0, 6, h);
+
+      // 5 Lane dividers
+      const laneW = w / 5;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([22, 26]);
+      ctx.lineDashOffset = -rgState.roadOffset;
+      for (let i = 1; i < 5; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * laneW, 0);
+        ctx.lineTo(i * laneW, h);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Particles
+      rgState.particles.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life * 2.5);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      // Player Sports Car (top-down)
+      const cx = rgState.carXNorm * w;
+      const cy = h - 54 - (rgState.carYOffset || 0);
+      const targetX = (rgState.lane + 0.5) / 5;
+      const tilt = (targetX - rgState.carXNorm) * 0.9;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(tilt);
+
+      // Car glow
+      ctx.shadowColor = rgState.turboDash ? "rgba(16, 185, 129, 0.85)" : "rgba(34, 211, 238, 0.65)";
+      ctx.shadowBlur = 16;
+
+      // Body
+      ctx.fillStyle = "#06b6d4";
+      ctx.beginPath();
+      ctx.roundRect(-16, -28, 32, 56, 10);
+      ctx.fill();
+
+      // Windshield
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#cffafe";
+      ctx.beginPath();
+      ctx.roundRect(-11, -14, 22, 16, 5);
+      ctx.fill();
+
+      // Racing stripe
+      ctx.fillStyle = "#0ea5e9";
+      ctx.fillRect(-3, -27, 6, 11);
+      ctx.fillRect(-3, 5, 6, 21);
+
+      // Headlights
+      ctx.fillStyle = "#fef08a";
+      ctx.fillRect(-12, -29, 6, 3);
+      ctx.fillRect(6, -29, 6, 3);
+
+      // Wheels
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(-19, -20, 4, 12);
+      ctx.fillRect(15, -20, 4, 12);
+      ctx.fillRect(-19, 10, 4, 12);
+      ctx.fillRect(15, 10, 4, 12);
+
+      ctx.restore();
+    }
+
+    function resolveRaceImpact() {
+      rgState.impacted = true;
+      rgState.turboDash = false;
+      const q = currentSession.questions[currentSession.index];
+      const chosen = rgState.shuffledOpts[rgState.lane];
+      const correctIdx = rgState.shuffledOpts.findIndex(o => o.isCorrect);
+      const letters = ["A)", "B)", "C)", "D)", "E)"];
+      const isCorrect = !!(chosen && chosen.isCorrect);
+      const correctLabel = `${letters[correctIdx]} ${rgState.shuffledOpts[correctIdx].text}`;
+
+      const ov = document.getElementById("rg-overlay");
+      const badge = document.getElementById("rg-ov-badge");
+      const title = document.getElementById("rg-ov-title");
+      const sub = document.getElementById("rg-ov-sub");
+      const proc = document.getElementById("rg-ov-proc");
+      const actions = document.getElementById("rg-ov-actions");
+
+      if (isCorrect) {
+        AudioEngine.playSFX("nitro");
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        if (state.streak > currentSession.sessionBestStreak) currentSession.sessionBestStreak = state.streak;
+
+        const mult = getStreakMultiplier();
+        const gainedXP = Math.round(20 * mult);
+        state.xp += gainedXP;
+        currentSession.sessionCorrect++;
+        currentSession.sessionXP += gainedXP;
+        state.mastered[q.uid] = true;
+        state.errors = state.errors.filter(id => id !== q.uid);
+
+        rgState.speed = Math.min(340, 120 + state.streak * 30);
+        if (rgState.speed > rgState.maxSpeed) rgState.maxSpeed = rgState.speed;
+
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/25 text-emerald-300";
+        badge.textContent = `🏎️ ¡NITRO ${rgState.speed} km/h!`;
+        title.textContent = `¡Correcto! +${gainedXP} XP (Racha ${state.streak})`;
+        sub.textContent = `Clave: ${correctLabel}`;
+        proc.classList.add("hidden");
+        actions.innerHTML = (q.proc ? `<button onclick="showRaceProcPause()" class="arcade-btn px-4 py-2 rounded-xl bg-slate-800/80 text-cyan-300 text-xs font-bold">📖 Ver Procedimiento</button>` : "") +
+          `<button onclick="nextRaceQuestion()" class="arcade-btn px-5 py-2 rounded-xl bg-emerald-500/25 text-emerald-200 text-xs sm:text-sm font-extrabold">Siguiente →</button>`;
+        ov.classList.remove("hidden");
+
+        rgState.autoNextTimer = setTimeout(() => {
+          if (rgState.active && rgState.impacted && !rgState.paused) {
+            nextRaceQuestion();
+          }
+        }, 1250);
+      } else {
+        AudioEngine.playSFX("wrong");
+        state.streak = 0;
+        if (!state.errors.includes(q.uid)) state.errors.push(q.uid);
+        if (!state.zenMode) state.hearts = Math.max(0, state.hearts - 1);
+        rgState.speed = Math.max(90, rgState.speed - 40);
+
+        if (!rgState.requeuedUids[q.uid]) {
+          rgState.requeuedUids[q.uid] = true;
+          currentSession.questions.push(q);
+          rgState.requeueCount++;
+        }
+
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/25 text-rose-300";
+        badge.textContent = "💥 ¡Camino equivocado · Enviada al final!";
+        title.textContent = `La respuesta correcta era ${correctLabel}`;
+        sub.textContent = "Deberás pasar por esta misma pregunta al final de la carrera.";
+        if (q.proc) {
+          proc.innerHTML = `<div class="font-extrabold text-cyan-300 uppercase text-[10px] mb-1">Procedimiento</div>${q.proc}`;
+          proc.classList.remove("hidden");
+        } else {
+          proc.classList.add("hidden");
+        }
+        actions.innerHTML = `<button onclick="nextRaceQuestion()" class="arcade-btn px-5 py-2.5 rounded-xl bg-cyan-500/25 text-cyan-200 font-extrabold text-sm">${!state.zenMode && state.hearts <= 0 ? "Ver Resumen →" : "Seguir Carrera →"}</button>`;
+        ov.classList.remove("hidden");
+      }
+
+      saveState();
+      updateHUD();
+    }
+
+    function showRaceProcPause() {
+      if (rgState.autoNextTimer) {
+        clearTimeout(rgState.autoNextTimer);
+        rgState.autoNextTimer = null;
+      }
+      rgState.paused = true;
+      const q = currentSession.questions[currentSession.index];
+      const proc = document.getElementById("rg-ov-proc");
+      if (q && q.proc && proc) {
+        proc.innerHTML = `<div class="font-extrabold text-cyan-300 uppercase text-[10px] mb-1">Procedimiento</div>${q.proc}`;
+        proc.classList.remove("hidden");
+      }
+    }
+
+    function nextRaceQuestion() {
+      if (rgState.autoNextTimer) {
+        clearTimeout(rgState.autoNextTimer);
+        rgState.autoNextTimer = null;
+      }
+      if (!state.zenMode && state.hearts <= 0) {
+        finishRaceGame();
+        return;
+      }
+      if (currentSession.index + 1 >= currentSession.questions.length) {
+        finishRaceGame();
+      } else {
+        currentSession.index++;
+        renderRaceQuestion();
+      }
+    }
+
+    function finishRaceGame() {
+      stopRaceGame();
+      AudioEngine.playSFX("finish");
+      document.getElementById("view-race-game").classList.add("hidden");
+      document.getElementById("view-summary").classList.remove("hidden");
+
+      const total = currentSession.questions.length;
+      const correct = currentSession.sessionCorrect;
+      const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      if (state.zenMode || state.hearts > 0) {
+        state.xp += 100;
+        currentSession.sessionXP += 100;
+        saveState();
+      }
+
+      document.getElementById("summary-trophy").innerHTML = svgIcon(acc >= 70 ? "trophy" : "award", "w-10 h-10");
+      document.getElementById("summary-title").textContent = !state.zenMode && state.hearts <= 0 ? "💥 ¡Sin Vidas en la Autopista!" : "🏁 ¡Carrera UNTUPRO Completada!";
+      document.getElementById("summary-subtitle").textContent = `${currentSession.title} · Vel. máx ${rgState.maxSpeed} km/h (+100 XP bonus)`;
+      document.getElementById("summary-score").textContent = `${correct}/${total}`;
+      document.getElementById("summary-accuracy").textContent = `${acc}%`;
+      document.getElementById("summary-streak").innerHTML = `<span class="inline-flex items-center gap-1">${currentSession.sessionBestStreak}${svgIcon("flame", "w-4 h-4 text-orange-400")}</span>`;
+      document.getElementById("summary-xp").textContent = `+${currentSession.sessionXP}`;
+      document.getElementById("btn-next-world-summary").classList.add("hidden");
+      updateHUD();
     }
 
     function updateBossTimerText() {
@@ -3565,22 +4016,9 @@ title: "LENGUA Y LITERATURA",
         state.mastered[q.uid] = true;
         state.errors = state.errors.filter(id => id !== q.uid);
 
-        if (currentSession.isRaceMode) {
-          currentSession.raceSpeed = Math.min(340, 120 + state.streak * 35);
-          if (currentSession.raceSpeed > currentSession.raceMaxSpeed) currentSession.raceMaxSpeed = currentSession.raceSpeed;
-          updateRaceTrack(true);
-          if (currentSession.raceAutoAdvance) {
-            currentSession.raceAutoTimer = setTimeout(() => {
-              if (currentSession && currentSession.isRaceMode && currentSession.answered) nextQuestion();
-            }, 1150);
-          }
-        }
-
         feedbackBar.className = "fb-ok rounded-2xl p-4 bg-emerald-500/15 text-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop";
         fbIcon.className = "w-9 h-9 rounded-xl bg-emerald-500/25 flex items-center justify-center text-emerald-300 shrink-0"; fbIcon.innerHTML = svgIcon("check", "w-5 h-5");
-        fbTitle.textContent = currentSession.isRaceMode
-          ? `🏎️ ¡NITRO ${currentSession.raceSpeed} km/h! +${gainedXP} XP (Racha ${state.streak})`
-          : `¡Correcto! +${gainedXP} XP (Racha ${state.streak} · x${mult.toFixed(1)})`;
+        fbTitle.textContent = `¡Correcto! +${gainedXP} XP (Racha ${state.streak} · x${mult.toFixed(1)})`;
         fbSub.textContent = `Clave verificada: ${correctLabel}`;
       } else {
         AudioEngine.playSFX("wrong");
@@ -3592,25 +4030,6 @@ title: "LENGUA Y LITERATURA",
 
         if (!state.zenMode) {
           state.hearts = Math.max(0, state.hearts - 1);
-        }
-
-        if (currentSession.isRaceMode) {
-          currentSession.raceSpeed = Math.max(90, currentSession.raceSpeed - 40);
-          if (!currentSession.raceRequeuedUids[q.uid]) {
-            currentSession.raceRequeuedUids[q.uid] = true;
-            const insertAt = Math.min(currentSession.index + 3, currentSession.questions.length);
-            currentSession.questions.splice(insertAt, 0, q);
-            currentSession.raceRequeueCount++;
-            const jumpSelect = document.getElementById("question-jump-select");
-            if (jumpSelect) {
-              jumpSelect.innerHTML = currentSession.questions
-                .map((_, i) => `<option value="${i}">${i + 1} / ${currentSession.questions.length}</option>`)
-                .join("");
-              jumpSelect.value = currentSession.index;
-            }
-            showToast("🔁 ¡Pregunta enviada al Pit-Stop de Repaso!");
-          }
-          updateRaceTrack(false);
         }
 
         feedbackBar.className = "fb-err rounded-2xl p-4 bg-rose-500/15 text-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop";
@@ -3631,10 +4050,6 @@ title: "LENGUA Y LITERATURA",
     }
 
     function nextQuestion() {
-      if (currentSession.raceAutoTimer) {
-        clearTimeout(currentSession.raceAutoTimer);
-        currentSession.raceAutoTimer = null;
-      }
       if (!state.zenMode && state.hearts <= 0) {
         finishSession();
         return;
@@ -3649,7 +4064,6 @@ title: "LENGUA Y LITERATURA",
 
     function finishSession() {
       stopBossTimer();
-      stopRaceTimer();
       document.getElementById("view-arena").classList.add("hidden");
       document.getElementById("view-summary").classList.remove("hidden");
 
@@ -3657,23 +4071,10 @@ title: "LENGUA Y LITERATURA",
       const correct = currentSession.sessionCorrect;
       const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
 
-      if (currentSession.isRaceMode && (state.zenMode || state.hearts > 0)) {
-        AudioEngine.playSFX("finish");
-        const wonRace = currentSession.raceRivalPct < 100;
-        if (wonRace) {
-          state.xp += 100;
-          currentSession.sessionXP += 100;
-          saveState();
-        }
-        document.getElementById("summary-trophy").innerHTML = svgIcon(wonRace ? "trophy" : "award", "w-10 h-10");
-        document.getElementById("summary-title").textContent = wonRace ? "🏆 ¡Ganaste la Carrera UNTUPRO!" : "🏁 ¡Carrera Completada!";
-        document.getElementById("summary-subtitle").textContent = `${currentSession.title} · Vel. máx ${currentSession.raceMaxSpeed} km/h · Rival ${Math.round(currentSession.raceRivalPct)}%`;
-      } else {
-        document.getElementById("summary-trophy").innerHTML = svgIcon(acc >= 80 ? "trophy" : acc >= 50 ? "award" : "book", "w-10 h-10");
-        document.getElementById("summary-title").textContent =
-          !state.zenMode && state.hearts <= 0 ? "¡Te quedaste sin vidas!" : "¡Entrenamiento Completado!";
-        document.getElementById("summary-subtitle").textContent = currentSession.title;
-      }
+      document.getElementById("summary-trophy").innerHTML = svgIcon(acc >= 80 ? "trophy" : acc >= 50 ? "award" : "book", "w-10 h-10");
+      document.getElementById("summary-title").textContent =
+        !state.zenMode && state.hearts <= 0 ? "¡Te quedaste sin vidas!" : "¡Entrenamiento Completado!";
+      document.getElementById("summary-subtitle").textContent = currentSession.title;
       document.getElementById("summary-score").textContent = `${correct}/${total}`;
       document.getElementById("summary-accuracy").textContent = `${acc}%`;
       document.getElementById("summary-streak").innerHTML = `<span class="inline-flex items-center gap-1">${currentSession.sessionBestStreak}${svgIcon("flame", "w-4 h-4 text-orange-400")}</span>`;
@@ -3934,6 +4335,39 @@ title: "LENGUA Y LITERATURA",
       updateHUD();
       setTimeout(checkForWebUpdates, 1500);
       setInterval(checkForWebUpdates, 300000);
+
+      // Controles táctiles (swipe) y teclado para Autopista UNTUPRO
+      const rgStage = document.getElementById("rg-stage");
+      if (rgStage) {
+        let touchStartX = null;
+        rgStage.addEventListener("touchstart", e => {
+          if (e.touches && e.touches.length) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        rgStage.addEventListener("touchend", e => {
+          if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(dx) > 28) steerRace(dx > 0 ? 1 : -1);
+        }, { passive: true });
+      }
+      window.addEventListener("keydown", e => {
+        if (!rgState.active) return;
+        if (rgState.phase === "question") {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            enterRaceRoadsPhase();
+          }
+          return;
+        }
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") steerRace(-1);
+        else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") steerRace(1);
+        else if (["1", "2", "3", "4", "5"].includes(e.key)) pickRaceLane(parseInt(e.key, 10) - 1);
+        else if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          if (rgState.impacted) nextRaceQuestion();
+          else triggerRaceTurbo();
+        }
+      });
     });
   </script>
 </body>
