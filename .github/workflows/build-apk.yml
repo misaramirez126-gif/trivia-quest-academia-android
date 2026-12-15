@@ -41,18 +41,18 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.5.0.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/trivia-quest-academia-v2.5.1.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: trivia-quest-academia-apk
-          path: dist/trivia-quest-academia-v2.5.0.apk
+          path: dist/trivia-quest-academia-v2.5.1.apk
 
       - name: Publish APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.5.0
-          name: "v2.5.0 · UNTUPRO Autopista 5 Carriles"
-          body: "UNTUPRO v2.5.0: verdadero juego de carritos en autopista de 5 carriles donde las preguntas y alternativas A–E aparecen dentro del juego."
-          files: dist/trivia-quest-academia-v2.5.0.apk
+          tag_name: v2.5.1
+          name: "v2.5.1 · UNTUPRO Carrera (Pregunta visible en carriles)"
+          body: "UNTUPRO v2.5.1: muestra la pregunta visible también junto a los 5 carriles en el Modo Carrera."
+          files: dist/trivia-quest-academia-v2.5.1.apk
